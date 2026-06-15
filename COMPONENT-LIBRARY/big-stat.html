@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composant — big-stat</title>
+  <!--
+    ═══════════════════════════════════════════════════════════
+    META
+    ═══════════════════════════════════════════════════════════
+    Nom : big-stat
+    Description : Chiffre fort General Sans 700 (clamp 80-180px) avec
+                  compteur animé via requestAnimationFrame. Kicker au-dessus,
+                  contexte en dessous. Séparateur jaune 2px en bas.
+    Usage typique : slide « le constat » ou « les résultats »
+    Props éditables : data-value (cible du compteur), data-suffix, .stat-context
+    Compatible avec : process-flow (après), value-prop (à côté)
+    ═══════════════════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="./_base.css">
+  <style>
+    .slide-big-stat {
+      min-height: 100vh;
+      background: var(--surface-50);
+      padding: var(--section-lg) var(--gutter-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .big-stat-inner {
+      max-width: var(--mw-content);
+      width: 100%;
+      margin-inline: auto;
+    }
+    .big-stat-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(40px, 6vw, 96px);
+      align-items: end;
+    }
+    .big-stat-figure {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(80px, 14vw, 180px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .big-stat-figure .arrow {
+      color: var(--yellow-400);
+      font-weight: 600;
+      font-size: 0.55em;
+      margin: 0 0.15em;
+    }
+    .big-stat-figure .suffix {
+      font-size: 0.4em;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: -0.02em;
+    }
+    .big-stat-figure .underline {
+      position: relative;
+      display: inline-block;
+    }
+    .big-stat-figure .underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 4px;
+      background: var(--yellow-400);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 800ms var(--ease-out) 200ms;
+    }
+    .visible .big-stat-figure .underline::after {
+      transform: scaleX(1);
+    }
+    .big-stat-context {
+      max-width: 38ch;
+    }
+    .big-stat-context p {
+      font-family: var(--font-body);
+      font-size: clamp(17px, 1.5vw, 19px);
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-top: 16px;
+    }
+    .big-stat-footer {
+      margin-top: clamp(64px, 8vw, 112px);
+      padding-top: 32px;
+      border-top: 2px solid var(--yellow-400);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .big-stat-footer .source {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+    .big-stat-footer .meta {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 900px) {
+      .big-stat-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══ DEMO ═══ -->
+  <section class="slide-big-stat">
+    <div class="big-stat-inner">
+      <div class="big-stat-grid animate-item">
+        <div class="big-stat-figure">
+          <span data-counter data-target="3" data-suffix="h">0h</span>
+          <span class="arrow">→</span>
+          <span class="underline"><span data-counter data-target="20" data-suffix=" min">0 min</span></span>
+        </div>
+        <div class="big-stat-context">
+          <span class="kicker">Atelier Khaï · Devis</span>
+          <p>
+            En remplaçant 14 onglets Excel par un outil métier sur-mesure,
+            la rédaction d'un devis passe de trois heures à vingt minutes.
+            Sans IA magique. Avec une bonne structure.
+          </p>
+        </div>
+      </div>
+      <div class="big-stat-footer animate-item">
+        <span class="source">Source : entretien client · janvier 2026</span>
+        <span class="meta">Studio Impulsion · 4 semaines · 3 200 € HT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SNIPPET — à copier-coller dans une slide
+       ═══════════════════════════════════════════════════════════
+  <section class="slide slide-big-stat">
+    <div class="big-stat-inner">
+      <div class="big-stat-grid animate-item">
+        <div class="big-stat-figure">
+          <span data-counter data-target="[VAL_AVANT]" data-suffix="[SUFFIX]">0[SUFFIX]</span>
+          <span class="arrow">→</span>
+          <span class="underline"><span data-counter data-target="[VAL_APRÈS]" data-suffix="[SUFFIX]">0[SUFFIX]</span></span>
+        </div>
+        <div class="big-stat-context">
+          <span class="kicker">[CONTEXTE COURT]</span>
+          <p>[EXPLICATION]</p>
+        </div>
+      </div>
+      <div class="big-stat-footer animate-item">
+        <span class="source">[SOURCE]</span>
+        <span class="meta">[META]</span>
+      </div>
+    </div>
+  </section>
+  ═══════════════════════════════════════════════════════════ -->
+
+  <script>
+    function animateCounter(el, target, suffix, duration = 1200) {
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const value = Math.round(target * eased);
+        el.textContent = value + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (!entry.isIntersecting) return;
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('[data-counter]').forEach((el, idx) => {
+            const target = parseInt(el.dataset.target, 10);
+            const suffix = el.dataset.suffix || '';
+            if (reduced) { el.textContent = target + suffix; return; }
+            setTimeout(() => animateCounter(el, target, suffix), idx * 200);
+          });
+        }, i * 100);
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.animate-item').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

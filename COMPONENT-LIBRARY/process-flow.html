@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composant — process-flow</title>
+  <!--
+    ═══════════════════════════════════════════════════════════
+    META
+    ═══════════════════════════════════════════════════════════
+    Nom : process-flow
+    Description : Méthode en 4 étapes horizontales (vertical mobile). Chaque
+                  étape : numéro 01-04 jaune General Sans 700, titre H3,
+                  body 14px. Connecteur ligne navy-200 entre étapes avec
+                  flèche → yellow-400. Étape active : ring jaune + opacity 1.
+    Usage typique : slide « notre méthode » (Observer → Structurer → Outiller → Automatiser)
+    Props éditables : .step-item (ajouter/retirer), data-active sur étape courante
+    Compatible avec : agent-loop, value-prop, timeline
+    ═══════════════════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="./_base.css">
+  <style>
+    .slide-process {
+      min-height: 100vh;
+      background: var(--surface-50);
+      padding: var(--section-md) var(--gutter-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .process-inner {
+      max-width: var(--mw-content);
+      width: 100%;
+      margin-inline: auto;
+    }
+    .process-header {
+      max-width: 56ch;
+      margin-bottom: clamp(56px, 7vw, 96px);
+    }
+    .process-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.2vw, 56px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-top: 16px;
+    }
+    .process-header p {
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-top: 16px;
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .step-item {
+      position: relative;
+      padding: 0 clamp(12px, 2vw, 24px);
+      opacity: 0.55;
+      transition: opacity var(--dur-base) var(--ease-out);
+    }
+    .step-item[data-active="true"] { opacity: 1; }
+    .step-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(40px, 5vw, 64px);
+      color: var(--yellow-400);
+      letter-spacing: -0.025em;
+      line-height: 1;
+      display: block;
+    }
+    .step-item[data-active="true"] .step-num {
+      position: relative;
+      display: inline-block;
+    }
+    .step-item[data-active="true"] .step-num::after {
+      content: "";
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      bottom: -6px;
+      height: 4px;
+      background: var(--yellow-400);
+      border-radius: 2px;
+    }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 1.8vw, 22px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-top: 24px;
+    }
+    .step-body {
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      max-width: 28ch;
+    }
+    .step-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    /* Connector arrows between steps */
+    .step-item:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      top: clamp(20px, 2.5vw, 32px);
+      right: -8px;
+      color: var(--yellow-400);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
+      z-index: 1;
+    }
+    @media (max-width: 900px) {
+      .process-steps { grid-template-columns: 1fr; gap: 28px; }
+      .step-item { padding: 0; opacity: 1; padding-left: 24px; border-left: 2px solid var(--navy-100); }
+      .step-item[data-active="true"] { border-left-color: var(--yellow-400); }
+      .step-item:not(:last-child)::after { display: none; }
+      .step-body { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══ DEMO ═══ -->
+  <section class="slide-process">
+    <div class="process-inner">
+      <header class="process-header animate-item">
+        <span class="kicker">Notre méthode</span>
+        <h2>Quatre étapes. Dans cet ordre. Pas d'IA avant la structure.</h2>
+        <p>On résiste à l'envie d'automatiser tout de suite. On observe d'abord, on structure, puis on outille. L'IA arrive en dernier — et seulement si elle apporte une valeur mesurable.</p>
+      </header>
+
+      <div class="process-steps">
+        <div class="step-item animate-item" data-active="true">
+          <span class="step-num">01</span>
+          <h3 class="step-title">Observer</h3>
+          <p class="step-body">On regarde votre exécution réelle. Pas vos process écrits. Vos onglets, vos WhatsApp, vos relances.</p>
+          <div class="step-meta">3 à 5 jours</div>
+        </div>
+        <div class="step-item animate-item">
+          <span class="step-num">02</span>
+          <h3 class="step-title">Structurer</h3>
+          <p class="step-body">On modélise vos données et vos flux. Une seule source de vérité. Pas quatorze onglets.</p>
+          <div class="step-meta">1 à 2 semaines</div>
+        </div>
+        <div class="step-item animate-item">
+          <span class="step-num">03</span>
+          <h3 class="step-title">Outiller</h3>
+          <p class="step-body">On construit l'outil métier. Sur-mesure. Vous testez en conditions réelles.</p>
+          <div class="step-meta">2 à 4 semaines</div>
+        </div>
+        <div class="step-item animate-item">
+          <span class="step-num">04</span>
+          <h3 class="step-title">Automatiser</h3>
+          <p class="step-body">Quand la structure tient, on ajoute l'IA là où elle gagne du temps mesurable.</p>
+          <div class="step-meta">Optionnel</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SNIPPET — à copier-coller dans une slide
+       ═══════════════════════════════════════════════════════════
+  <section class="slide slide-process">
+    <div class="process-inner">
+      <header class="process-header animate-item">
+        <span class="kicker">[KICKER]</span>
+        <h2>[H2]</h2>
+        <p>[LEAD]</p>
+      </header>
+      <div class="process-steps">
+        <div class="step-item animate-item" data-active="true">
+          <span class="step-num">01</span>
+          <h3 class="step-title">[ÉTAPE 1]</h3>
+          <p class="step-body">[DESCRIPTION]</p>
+          <div class="step-meta">[DURÉE]</div>
+        </div>
+        [3 autres étapes identiques]
+      </div>
+    </div>
+  </section>
+  ═══════════════════════════════════════════════════════════ -->
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.animate-item').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

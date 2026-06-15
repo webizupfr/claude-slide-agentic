@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composant — agenda</title>
+  <!--
+    ═══════════════════════════════════════════════════════════
+    META
+    ═══════════════════════════════════════════════════════════
+    Nom : agenda
+    Description : Table des matières numérotée 4-8 items. Chaque item :
+                  numéro mono, titre H3, sous-titre Inter 14px. Item actif
+                  marqué par filet jaune à gauche. Animation stagger 60ms.
+    Usage typique : slide 2 (après brand-hero) ou slide de transition
+    Props éditables : .agenda-list (ajouter / retirer / réorganiser .agenda-item)
+                      data-active sur l'item courant
+    Compatible avec : brand-hero (avant), section-divider (après)
+    ═══════════════════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="./_base.css">
+  <style>
+    .slide-agenda {
+      min-height: 100vh;
+      background: var(--surface-50);
+      padding: var(--section-md) var(--gutter-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .agenda-inner {
+      max-width: var(--mw-content);
+      width: 100%;
+      margin-inline: auto;
+    }
+    .agenda-header {
+      margin-bottom: clamp(48px, 6vw, 80px);
+    }
+    .agenda-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.2vw, 56px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-top: 20px;
+      max-width: 18ch;
+    }
+    .agenda-list {
+      display: grid;
+      gap: 4px;
+    }
+    .agenda-item {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      align-items: baseline;
+      gap: 32px;
+      padding: 24px 0 24px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+      transition: padding-left var(--dur-base) var(--ease-out);
+    }
+    .agenda-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 0;
+      background: var(--yellow-400);
+      transition: height var(--dur-base) var(--ease-out);
+    }
+    .agenda-item[data-active="true"]::before {
+      height: 60%;
+    }
+    .agenda-item[data-active="true"] {
+      padding-left: 28px;
+    }
+    .agenda-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text-tertiary);
+      letter-spacing: 0;
+    }
+    .agenda-item[data-active="true"] .agenda-num {
+      color: var(--navy-900);
+      font-weight: 500;
+    }
+    .agenda-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .agenda-meta {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+      .agenda-item {
+        grid-template-columns: 56px 1fr;
+        gap: 16px;
+        padding: 20px 0;
+      }
+      .agenda-meta { grid-column: 1 / -1; padding-left: 56px; margin-top: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══ DEMO ═══ -->
+  <section class="slide-agenda">
+    <div class="agenda-inner">
+      <header class="agenda-header animate-item">
+        <span class="kicker">Sommaire</span>
+        <h2>Ce qu'on va voir ensemble.</h2>
+      </header>
+      <ol class="agenda-list">
+        <li class="agenda-item animate-item" data-active="true">
+          <span class="agenda-num">01</span>
+          <span class="agenda-title">Le constat — ce qui freine vraiment</span>
+          <span class="agenda-meta">3 min</span>
+        </li>
+        <li class="agenda-item animate-item">
+          <span class="agenda-num">02</span>
+          <span class="agenda-title">Notre méthode — structurer avant d'automatiser</span>
+          <span class="agenda-meta">5 min</span>
+        </li>
+        <li class="agenda-item animate-item">
+          <span class="agenda-num">03</span>
+          <span class="agenda-title">Cas client — Atelier Khaï, 14 onglets → 1 outil</span>
+          <span class="agenda-meta">4 min</span>
+        </li>
+        <li class="agenda-item animate-item">
+          <span class="agenda-num">04</span>
+          <span class="agenda-title">Ce qu'on livre — outil métier, formation, support</span>
+          <span class="agenda-meta">3 min</span>
+        </li>
+        <li class="agenda-item animate-item">
+          <span class="agenda-num">05</span>
+          <span class="agenda-title">Budget et délais — 2 à 6 semaines</span>
+          <span class="agenda-meta">2 min</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SNIPPET — à copier-coller dans une slide
+       ═══════════════════════════════════════════════════════════
+  <section class="slide slide-agenda">
+    <div class="agenda-inner">
+      <header class="agenda-header animate-item">
+        <span class="kicker">Sommaire</span>
+        <h2>[TITRE SOMMAIRE]</h2>
+      </header>
+      <ol class="agenda-list">
+        <li class="agenda-item animate-item" data-active="true">
+          <span class="agenda-num">01</span>
+          <span class="agenda-title">[CHAPITRE 1]</span>
+          <span class="agenda-meta">[DURÉE]</span>
+        </li>
+        <li class="agenda-item animate-item">
+          <span class="agenda-num">02</span>
+          <span class="agenda-title">[CHAPITRE 2]</span>
+          <span class="agenda-meta">[DURÉE]</span>
+        </li>
+        [...]
+      </ol>
+    </div>
+  </section>
+  ═══════════════════════════════════════════════════════════ -->
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-item').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

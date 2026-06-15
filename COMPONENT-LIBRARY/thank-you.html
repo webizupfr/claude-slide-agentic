@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composant — thank-you</title>
+  <!--
+    ═══════════════════════════════════════════════════════════
+    META
+    ═══════════════════════════════════════════════════════════
+    Nom : thank-you
+    Description : Slide finale fond navy-900. Kicker filet jaune + H1 "Merci."
+                  General Sans 600. Lead avec contact Arthur. CTA secondaire
+                  yellow-400. Logo Impulsion (carré jaune + texte) en bas à droite.
+                  Mantra "On structure avant d'automatiser" en bas centre italique.
+    Usage typique : dernière slide d'une présentation Impulsion
+    Props éditables : .contact-name, .contact-email, .contact-phone, .mantra
+    Compatible avec : cta-massive (avant)
+    ═══════════════════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="./_base.css">
+  <style>
+    body { background: var(--navy-900); }
+    .slide-thanks {
+      min-height: 100vh;
+      background: var(--navy-900);
+      color: var(--text-on-navy);
+      padding: var(--section-lg) var(--gutter-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-thanks::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 60% 70% at 70% 80%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 60% 70% at 70% 80%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+    .thanks-inner {
+      max-width: var(--mw-content);
+      width: 100%;
+      margin-inline: auto;
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .thanks-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(80px, 14vw, 200px);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--text-on-navy);
+      margin: 20px 0;
+    }
+    .thanks-h1 .accent {
+      color: var(--yellow-400);
+    }
+    .thanks-lead {
+      font-family: var(--font-body);
+      font-size: clamp(19px, 1.8vw, 24px);
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 48ch;
+      margin-top: 24px;
+    }
+    .thanks-contact {
+      margin-top: 48px;
+      display: grid;
+      gap: 8px;
+      max-width: 480px;
+    }
+    .contact-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 16px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding-top: 2px;
+    }
+    .contact-value { color: var(--text-on-navy); }
+    .contact-value a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--yellow-400);
+    }
+    .thanks-cta {
+      margin-top: 48px;
+    }
+    .thanks-footer {
+      position: relative;
+      max-width: var(--mw-content);
+      width: 100%;
+      margin-inline: auto;
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mantra {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      color: var(--text-on-navy);
+    }
+    .logo-mark {
+      width: 24px;
+      height: 24px;
+      background: var(--yellow-400);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: var(--navy-900);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    @media (max-width: 768px) {
+      .thanks-cta .btn { width: 100%; }
+      .contact-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══ DEMO ═══ -->
+  <section class="slide-thanks">
+    <div class="thanks-inner">
+      <span class="kicker on-dark animate-item">Impulsion · Studio d'innovation opérationnelle</span>
+      <h1 class="thanks-h1 animate-item">
+        Merci<span class="accent">.</span>
+      </h1>
+      <p class="thanks-lead animate-item">
+        Si une seule chose mérite d'être retenue : on structure avant d'automatiser.
+        Le reste vient ensuite, dans le bon ordre.
+      </p>
+
+      <div class="thanks-contact animate-item">
+        <div class="contact-row">
+          <span class="contact-label">Contact</span>
+          <span class="contact-value">Arthur Maréchaux</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <span class="contact-value"><a href="mailto:arthur@impulsion.studio">arthur@impulsion.studio</a></span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Web</span>
+          <span class="contact-value"><a href="https://impulsion.studio">impulsion.studio</a></span>
+        </div>
+      </div>
+
+      <div class="thanks-cta animate-item">
+        <a href="https://impulsion.studio/diagnostic" class="btn btn-primary btn-lg">
+          Réserver le diagnostic · 30 min
+        </a>
+      </div>
+    </div>
+
+    <footer class="thanks-footer animate-item">
+      <span class="mantra">« On structure avant d'automatiser. »</span>
+      <span class="logo">
+        <span class="logo-mark">i</span>
+        Impulsion
+      </span>
+    </footer>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SNIPPET — à copier-coller dans une slide
+       ═══════════════════════════════════════════════════════════
+  <section class="slide slide-thanks">
+    <div class="thanks-inner">
+      <span class="kicker on-dark animate-item">[KICKER]</span>
+      <h1 class="thanks-h1 animate-item">Merci<span class="accent">.</span></h1>
+      <p class="thanks-lead animate-item">[1 phrase de prise de congé qui contient le mantra]</p>
+      <div class="thanks-contact animate-item">
+        <div class="contact-row"><span class="contact-label">Contact</span><span class="contact-value">[NOM]</span></div>
+        <div class="contact-row"><span class="contact-label">Email</span><span class="contact-value">[EMAIL]</span></div>
+        <div class="contact-row"><span class="contact-label">Web</span><span class="contact-value">[URL]</span></div>
+      </div>
+      <div class="thanks-cta animate-item">
+        <a class="btn btn-primary btn-lg">Diagnostic gratuit · 30 min</a>
+      </div>
+    </div>
+    <footer class="thanks-footer animate-item">
+      <span class="mantra">« On structure avant d'automatiser. »</span>
+      <span class="logo"><span class="logo-mark">i</span> Impulsion</span>
+    </footer>
+  </section>
+  ═══════════════════════════════════════════════════════════ -->
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-item').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

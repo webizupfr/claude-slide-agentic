@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composant — agent-loop</title>
+  <!--
+    ═══════════════════════════════════════════════════════════
+    META
+    ═══════════════════════════════════════════════════════════
+    Nom : agent-loop
+    Description : Boucle agentique IA visualisée. Centre yellow-400 (cpu/zap)
+                  108px arrondi 22px avec pulse subtil. 4 noeuds périphériques
+                  navy-700 72px (database, edit, send, eye). Flèches courbes
+                  SVG path avec stroke-dashoffset animé en boucle continue.
+    Usage typique : slide « comment l'IA s'intègre », différenciant Impulsion
+    Props éditables : labels des noeuds, durée pulse, vitesse boucle
+    Compatible avec : process-flow (avant), value-prop (après)
+    ═══════════════════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="./_base.css">
+  <style>
+    .slide-agent-loop {
+      min-height: 100vh;
+      background: var(--navy-900);
+      color: var(--text-on-navy);
+      padding: var(--section-md) var(--gutter-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-agent-loop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+    .agent-inner {
+      position: relative;
+      max-width: var(--mw-content);
+      width: 100%;
+      margin-inline: auto;
+    }
+    .agent-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: center;
+    }
+    .agent-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.2vw, 52px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text-on-navy);
+      margin-top: 16px;
+    }
+    .agent-header p {
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.75);
+      margin-top: 16px;
+      max-width: 42ch;
+    }
+    .agent-legend {
+      margin-top: 32px;
+      display: grid;
+      gap: 12px;
+    }
+    .agent-legend-item {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      padding-left: 24px;
+      position: relative;
+    }
+    .agent-legend-item::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--yellow-400);
+    }
+    .agent-loop-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      max-width: 480px;
+      margin-inline: auto;
+      width: 100%;
+    }
+    .agent-loop-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .arc-path {
+      fill: none;
+      stroke: rgba(252, 214, 44, 0.6);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 8 6;
+      animation: dash-flow 4s linear infinite;
+    }
+    @keyframes dash-flow {
+      to { stroke-dashoffset: -56; }
+    }
+    .node {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      background: var(--navy-700);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--r-lg);
+      display: grid;
+      place-items: center;
+      color: var(--text-on-navy);
+      transform: translate(-50%, -50%);
+    }
+    .node svg { width: 28px; height: 28px; stroke-width: 2; }
+    .node-label {
+      position: absolute;
+      left: 50%;
+      bottom: -28px;
+      transform: translateX(-50%);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+      white-space: nowrap;
+    }
+    .node-center {
+      left: 50%;
+      top: 50%;
+      width: 108px;
+      height: 108px;
+      background: var(--yellow-400);
+      color: var(--navy-900);
+      border: none;
+      border-radius: 22px;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    .node-center svg { width: 40px; height: 40px; stroke-width: 2; }
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(252, 214, 44, 0); }
+      50% { transform: translate(-50%, -50%) scale(1.04); box-shadow: 0 0 0 12px rgba(252, 214, 44, 0); }
+    }
+    .node-1 { left: 50%; top: 8%; }
+    .node-2 { left: 92%; top: 50%; }
+    .node-3 { left: 50%; top: 92%; }
+    .node-4 { left: 8%; top: 50%; }
+    @media (prefers-reduced-motion: reduce) {
+      .arc-path { animation: none; stroke-dasharray: 0; }
+      .node-center { animation: none; }
+    }
+    @media (max-width: 900px) {
+      .agent-grid { grid-template-columns: 1fr; }
+      .agent-loop-wrap { max-width: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══ DEMO ═══ -->
+  <section class="slide-agent-loop">
+    <div class="agent-inner">
+      <div class="agent-grid">
+        <div class="agent-header animate-item">
+          <span class="kicker on-dark">Boucle agentique</span>
+          <h2>L'IA exécute. Vous gardez la maîtrise.</h2>
+          <p>Notre approche : un agent lit vos données, propose une action, vous validez. Pas de boîte noire. Pas de promesse magique.</p>
+          <div class="agent-legend">
+            <div class="agent-legend-item">Lit vos données réelles</div>
+            <div class="agent-legend-item">Propose une action structurée</div>
+            <div class="agent-legend-item">Vous validez ou ajustez</div>
+            <div class="agent-legend-item">Exécute et trace tout</div>
+          </div>
+        </div>
+        <div class="agent-loop-wrap animate-item">
+          <svg class="agent-loop-svg" viewBox="-220 -220 440 440">
+            <!-- Circular flow path between nodes -->
+            <path class="arc-path" d="M 0 -160 A 160 160 0 0 1 160 0 A 160 160 0 0 1 0 160 A 160 160 0 0 1 -160 0 A 160 160 0 0 1 0 -160"/>
+          </svg>
+          <div class="node node-center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="node node-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            <span class="node-label">Données</span>
+          </div>
+          <div class="node node-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+            <span class="node-label">Proposition</span>
+          </div>
+          <div class="node node-3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="node-label">Validation</span>
+          </div>
+          <div class="node node-4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span class="node-label">Exécution</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SNIPPET — à copier-coller dans une slide
+       ═══════════════════════════════════════════════════════════
+  <section class="slide slide-agent-loop">
+    <div class="agent-inner">
+      <div class="agent-grid">
+        <div class="agent-header animate-item">
+          <span class="kicker on-dark">[KICKER]</span>
+          <h2>[H2]</h2>
+          <p>[LEAD]</p>
+          <div class="agent-legend">[4 LEGEND ITEMS]</div>
+        </div>
+        <div class="agent-loop-wrap animate-item">
+          <svg class="agent-loop-svg" viewBox="-220 -220 440 440">
+            <path class="arc-path" d="M 0 -160 A 160 160 0 0 1 160 0 A 160 160 0 0 1 0 160 A 160 160 0 0 1 -160 0 A 160 160 0 0 1 0 -160"/>
+          </svg>
+          <div class="node node-center">[SVG icon centre]</div>
+          <div class="node node-1">[SVG icon]<span class="node-label">[LABEL]</span></div>
+          <div class="node node-2">...</div>
+          <div class="node node-3">...</div>
+          <div class="node node-4">...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  ═══════════════════════════════════════════════════════════ -->
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.animate-item').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

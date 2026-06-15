@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composant — value-prop</title>
+  <!--
+    ═══════════════════════════════════════════════════════════
+    META
+    ═══════════════════════════════════════════════════════════
+    Nom : value-prop
+    Description : Grid 3 cartes proposition de valeur. Chaque carte : icône SVG
+                  stroke 2 dans carré yellow, H3 General Sans, body Inter,
+                  3 bullets max. Hover : border navy 10% → 35% (pas de lift).
+                  Exception color-swap : 1 carte peut être fond navy (mise en avant).
+    Usage typique : slide « ce qu'on livre » ou « notre offre »
+    Props éditables : .vp-card (ajouter / retirer), .vp-card.featured pour color-swap
+    Compatible avec : agent-loop, process-flow, big-stat
+    ═══════════════════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="./_base.css">
+  <style>
+    .slide-value-prop {
+      min-height: 100vh;
+      background: var(--surface-50);
+      padding: var(--section-md) var(--gutter-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .vp-inner {
+      max-width: var(--mw-content);
+      width: 100%;
+      margin-inline: auto;
+    }
+    .vp-header {
+      max-width: 56ch;
+      margin-bottom: clamp(48px, 6vw, 80px);
+    }
+    .vp-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.2vw, 56px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-top: 20px;
+    }
+    .vp-header p {
+      font-family: var(--font-body);
+      font-size: clamp(17px, 1.5vw, 19px);
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-top: 16px;
+    }
+    .vp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .vp-card {
+      background: white;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-xl);
+      padding: clamp(28px, 3vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition:
+        border-color var(--dur-base) var(--ease-out),
+        box-shadow var(--dur-base) var(--ease-out),
+        background var(--dur-base) var(--ease-out);
+    }
+    .vp-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-1);
+    }
+    .vp-card.featured {
+      background: var(--navy-900);
+      color: var(--text-on-navy);
+      border-color: var(--navy-900);
+    }
+    .vp-card.featured:hover {
+      background: var(--yellow-400);
+      color: var(--navy-900);
+      border-color: var(--yellow-400);
+    }
+    .vp-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-md);
+      background: var(--yellow-400);
+      color: var(--navy-900);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .vp-card.featured .vp-icon {
+      background: var(--yellow-400);
+      color: var(--navy-900);
+    }
+    .vp-card.featured:hover .vp-icon {
+      background: var(--navy-900);
+      color: var(--yellow-400);
+    }
+    .vp-icon svg { width: 22px; height: 22px; stroke-width: 2; }
+    .vp-card h3 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2vw, 24px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .vp-card p {
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .vp-card.featured p { color: rgba(255, 255, 255, 0.75); }
+    .vp-card.featured:hover p { color: var(--navy-700); }
+    .vp-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .vp-card.featured .vp-bullets { border-top-color: rgba(255, 255, 255, 0.15); }
+    .vp-card.featured:hover .vp-bullets { border-top-color: rgba(26, 35, 53, 0.2); }
+    .vp-bullets li {
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      padding-left: 20px;
+      position: relative;
+      color: var(--text-secondary);
+    }
+    .vp-card.featured .vp-bullets li { color: rgba(255, 255, 255, 0.85); }
+    .vp-card.featured:hover .vp-bullets li { color: var(--navy-700); }
+    .vp-bullets li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--yellow-400);
+      font-weight: 600;
+    }
+    .vp-card.featured:hover .vp-bullets li::before { color: var(--navy-900); }
+    .vp-price {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+    }
+    .vp-card.featured .vp-price { color: rgba(255, 255, 255, 0.6); }
+    @media (max-width: 900px) {
+      .vp-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══ DEMO ═══ -->
+  <section class="slide-value-prop">
+    <div class="vp-inner">
+      <header class="vp-header animate-item">
+        <span class="kicker">Trois manières de travailler avec nous</span>
+        <h2>Choisissez le format qui colle à votre besoin.</h2>
+        <p>Du diagnostic court à l'outil métier sur-mesure. On commence toujours par comprendre votre exécution avant de structurer.</p>
+      </header>
+      <div class="vp-grid">
+        <article class="vp-card animate-item">
+          <div class="vp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Diagnostic</h3>
+          <p>Trente minutes en visio pour poser le constat. On nomme les outils, on chiffre le temps perdu, on identifie où structurer en premier.</p>
+          <ul class="vp-bullets">
+            <li>Audit des outils actuels</li>
+            <li>Carte des points de friction</li>
+            <li>Plan d'action en 1 page</li>
+          </ul>
+          <span class="vp-price">Gratuit · 30 min</span>
+        </article>
+
+        <article class="vp-card featured animate-item">
+          <div class="vp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+          </div>
+          <h3>Studio</h3>
+          <p>On construit avec vous l'outil métier qui remplace vos quatorze onglets Excel. Sur-mesure, livré en deux à six semaines.</p>
+          <ul class="vp-bullets">
+            <li>Outil métier sur-mesure</li>
+            <li>Formation équipe incluse</li>
+            <li>Support 30 jours après livraison</li>
+          </ul>
+          <span class="vp-price">À partir de 3 000 € HT</span>
+        </article>
+
+        <article class="vp-card animate-item">
+          <div class="vp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3>Formation</h3>
+          <p>Une à trois journées avec votre équipe. On démystifie l'IA, on installe les bonnes pratiques, on construit ensemble votre boîte à outils.</p>
+          <ul class="vp-bullets">
+            <li>Atelier sur-mesure</li>
+            <li>Outils ChatGPT, Claude, n8n</li>
+            <li>Éligible OPCO</li>
+          </ul>
+          <span class="vp-price">À partir de 1 500 € HT</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SNIPPET — à copier-coller dans une slide
+       ═══════════════════════════════════════════════════════════
+  <section class="slide slide-value-prop">
+    <div class="vp-inner">
+      <header class="vp-header animate-item">
+        <span class="kicker">[KICKER]</span>
+        <h2>[H2]</h2>
+        <p>[LEAD]</p>
+      </header>
+      <div class="vp-grid">
+        <article class="vp-card animate-item">
+          <div class="vp-icon"><svg>[SVG inline stroke 2]</svg></div>
+          <h3>[TITRE]</h3>
+          <p>[BODY]</p>
+          <ul class="vp-bullets">
+            <li>[BULLET 1]</li><li>[BULLET 2]</li><li>[BULLET 3]</li>
+          </ul>
+          <span class="vp-price">[PRIX / DURÉE]</span>
+        </article>
+        <article class="vp-card featured animate-item">[CARTE MISE EN AVANT — fond navy hover yellow]</article>
+        <article class="vp-card animate-item">[3e CARTE]</article>
+      </div>
+    </div>
+  </section>
+  ═══════════════════════════════════════════════════════════ -->
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.animate-item').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+{
+  "title": "L'IA au service de la création d'entreprise",
+  "subject": "Atelier 4h · Impulsion",
+  "author": "Impulsion",
+  "date": "2026-05-22",
+  "slides": [
+    {
+      "n": 1,
+      "template": "cover_hero",
+      "kicker": "Atelier · Impulsion",
+      "title": "L'IA au service de la création d'entreprise",
+      "title_accent": "création d'entreprise",
+      "lead": "Comprendre, utiliser, activer l'IA sur votre projet entrepreneurial. Trois modules, quatre heures, un plan d'action en sortant.",
+      "stats": [
+        {"num": "3", "label": "modules pédagogiques"},
+        {"num": "4h", "label": "d'atelier interactif"},
+        {"num": "1", "label": "plan d'action 7 jours"}
+      ]
+    },
+    {
+      "n": 2,
+      "template": "agenda",
+      "kicker": "Sommaire",
+      "title": "Ce que nous allons faire ensemble.",
+      "items": [
+        {"num": "00", "title": "Ouverture · cadrer et embarquer", "meta": "20 min"},
+        {"num": "01", "title": "Comprendre l'IA · démystifier le fonctionnement", "meta": "45 min", "active": true},
+        {"num": "02", "title": "Mieux l'utiliser · prompt et organisation", "meta": "1h15"},
+        {"num": "03", "title": "Activer l'IA · sur votre parcours entrepreneurial", "meta": "1h30"},
+        {"num": "04", "title": "Clôture · plan d'action 7 jours", "meta": "15 min"}
+      ]
+    },
+    {
+      "n": 3,
+      "template": "content_text",
+      "kicker": "Icebreaker · 10 min",
+      "title": "Qui fait quoi avec l'IA aujourd'hui ?",
+      "lead": "Tour de table · 30 secondes chacun.",
+      "sections": [
+        {"h3": "Chaque participant partage", "bullets": [
+          "Un outil IA qu'il utilise au quotidien.",
+          "Un usage qu'il a découvert récemment."
+        ]}
+      ],
+      "callout": "Objectif : produire une cartographie collective des outils déjà utilisés dans la salle. Elle servira d'ancrage tout au long du Module 1."
+    },
+    {
+      "n": 4,
+      "template": "cards_grid",
+      "kicker": "Notre pacte · 4 règles du jeu",
+      "title": "Pour que ces 4 heures soient utiles.",
+      "cols": 4,
+      "cards": [
+        {"num": "01", "title": "On essaie.", "body": "On teste, puis on décide si c'est utile ou pas. Pas de jugement avant l'essai."},
+        {"num": "02", "title": "On partage tout.", "body": "On capitalise en commun. Les découvertes ne restent pas dans une seule tête."},
+        {"num": "03", "title": "On reste critique.", "body": "L'IA se trompe. On garde notre jugement et on ne valide pas par défaut."},
+        {"num": "04", "title": "On bosse sur SON projet.", "body": "Les exercices ne sont pas abstraits. On les fait sur le vrai projet de chacun.", "featured": true}
+      ]
+    },
+    {
+      "n": 5,
+      "template": "divider",
+      "kicker": "Module 01 · 45 min",
+      "num": "01",
+      "title": "Comprendre l'IA.",
+      "lead": "Démystifier le fonctionnement. À la fin, chacun peut expliquer, avec ses mots, ce qui se passe quand il envoie un prompt.",
+      "tags": ["3 briques", "1 modèle mental", "1 triangle"]
+    },
+    {
+      "n": 6,
+      "template": "quote_big",
+      "bg": "yellow",
+      "kicker": "Pourquoi prendre 45 min",
+      "quote": "On utilise mieux ce qu'on comprend.",
+      "lead": "Avant de sauter à la pratique, on prend le temps de poser un modèle mental simple. C'est ce qui distingue l'utilisateur occasionnel du power-user."
+    },
+    {
+      "n": 7,
+      "template": "comparison_table",
+      "kicker": "Panorama · 10 familles d'outils",
+      "title": "« IA » n'est pas un mot unique.",
+      "col_widths": [22, 35, 43],
+      "headers": ["Famille", "Ce qu'elle fait", "Outils représentatifs"],
+      "rows": [
+        ["Conversationnels", "Écrire, raisonner, synthétiser, coder", "ChatGPT, Claude, Gemini, Mistral"],
+        ["Answer engines", "Trouver, sourcer, faire de la veille", "Perplexity, Exa.ai, You.com"],
+        ["Workspace recherche", "Synthétiser un corpus de documents", "NotebookLM, Claude Projects, Custom GPTs"],
+        ["Image", "Générer ou éditer une image", "Midjourney, Ideogram, Flux, Sora-image"],
+        ["Vidéo & avatars", "Vidéos, doublages, avatars parlants", "Runway, HeyGen, Veo, Sora-video"],
+        ["Audio & voix", "Cloner, doubler, traduire une voix", "ElevenLabs, Suno, Udio"],
+        ["Transcription", "Transcrire et résumer des entretiens", "Whisper, tl;dv, Granola, Otter"],
+        ["Code", "Coder, déboguer, automatiser", "Claude Code, Cursor, GitHub Copilot, v0"],
+        ["Automatisation", "Enchaîner des actions entre outils", "n8n, Make, Zapier, Lindy, Manus"],
+        ["Scraping & data web", "Extraire de la donnée d'un site", "Firecrawl, Apify, Browse AI"]
+      ]
+    },
+    {
+      "n": 8,
+      "template": "process_flow",
+      "kicker": "Vue d'ensemble · 3 briques",
+      "title": "Comment une IA générative apprend.",
+      "steps": [
+        {"num": "01", "title": "Exposition aux données", "body": "On lui montre des milliards de textes. Le web, des livres, du code, des conversations."},
+        {"num": "02", "title": "Traduction en vecteurs", "body": "Elle transforme les mots en coordonnées dans un espace mathématique géant."},
+        {"num": "03", "title": "Apprentissage par prédiction", "body": "Elle s'entraîne à deviner le mot suivant. Des milliards de fois."}
+      ],
+      "callout": "Image à retenir. Une IA générative, c'est une machine à prédire le mot suivant, entraînée sur l'écrit du monde."
+    },
+    {
+      "n": 9,
+      "template": "quote_big",
+      "bg": "navy",
+      "kicker": "Métaphore pédagogique",
+      "quote": "Le perroquet sous stéroïdes.",
+      "lead": "Il avale des milliards de données et apprend à les restituer de façon logique, sans réelle compréhension au sens humain. Quand il a déjà entendu, il répète. Quand il n'a jamais entendu, il invente avec le même aplomb."
+    },
+    {
+      "n": 10,
+      "template": "content_text",
+      "kicker": "Brique 01 · Exposition aux données",
+      "title": "Ce qu'on lui montre, concrètement.",
+      "sections": [
+        {"h3": "Sources d'entraînement", "bullets": [
+          "Web public · sites, forums, Wikipédia, articles scientifiques en accès libre.",
+          "Livres et corpus textuels · souvent litigieux côté droits d'auteur.",
+          "Code source · GitHub public, scripts, documentation technique.",
+          "Conversations notées (RLHF) · humains qui notent les bonnes réponses."
+        ]},
+        {"h3": "Ordre de grandeur", "body": "Plusieurs trillions de tokens (10¹²+) pour un modèle frontière. Un token ≈ ¾ de mot. Plus que ce qu'un humain peut lire en mille vies."}
+      ],
+      "callout": "Conséquence. L'IA reflète ce qu'on lui a montré. Biais, vide, dépassement temporel · tout vient de là."
+    },
+    {
+      "n": 11,
+      "template": "cards_grid",
+      "kicker": "Brique 02 · Des mots aux vecteurs",
+      "title": "La carte géante du sens.",
+      "cols": 2,
+      "cards": [
+        {"num": "01", "title": "L'IA ne lit pas, elle calcule.", "body": "Un ordinateur manipule des nombres, pas le mot « chien ». Chaque mot devient un vecteur."},
+        {"num": "02", "title": "Chaque mot = un point dans un espace.", "body": "Carte à des milliers de dimensions. Les mots de sens proches sont des points proches."},
+        {"num": "03", "title": "Les relations sont des directions.", "body": "La direction « homme → femme » appliquée à « roi » tombe sur « reine »."},
+        {"num": "04", "title": "On appelle ça des embeddings.", "body": "Nom technique de cette traduction mot → vecteur. Position d'un mot sur la carte de sens."}
+      ]
+    },
+    {
+      "n": 12,
+      "template": "content_text",
+      "kicker": "Brique 03 · Prédire le mot suivant",
+      "title": "L'analogie du texte à trous.",
+      "lead": "« Le chat boit du ___ »",
+      "sections": [
+        {"body": "L'IA s'entraîne à prédire « lait », pas « béton ». Elle fait ce petit jeu des milliards de fois. À force, elle développe une intuition statistique : pour chaque début de phrase, elle sent quels mots ont le plus de chance de venir ensuite."},
+        {"h3": "Conséquence directe", "bullets": [
+          "Très bonne quand la suite probable existe vraiment. Texte structuré, raisonnement classique, code courant.",
+          "Très mauvaise quand la suite probable n'existe pas. Nom propre rare, date précise, votre projet à vous."
+        ]}
+      ],
+      "callout": "L'IA ne sait rien. Elle parie. Quand elle a beaucoup d'exemples, elle parie juste. Quand elle n'en a pas, elle hallucine."
+    },
+    {
+      "n": 13,
+      "template": "process_flow",
+      "kicker": "Le parcours en 5 étapes",
+      "title": "Ce qui se passe quand vous envoyez un prompt.",
+      "steps": [
+        {"num": "01", "title": "Vous tapez", "body": "Une suite de caractères."},
+        {"num": "02", "title": "Découpage en tokens", "body": "Petits morceaux de texte (≈ ¾ de mot)."},
+        {"num": "03", "title": "Ajout du contexte", "body": "Historique, fichiers, mémoire système."},
+        {"num": "04", "title": "Prédiction", "body": "Mot suivant. Puis le suivant. Puis le suivant."},
+        {"num": "05", "title": "Arrêt", "body": "Quand le modèle décide que la réponse est complète."}
+      ],
+      "callout": "Fenêtres de contexte · ChatGPT 128k (~300 p.) · Claude 200k-1M (~500-2500 p.) · Gemini 1M-2M (~2500-5000 p.). Plus le contexte est pertinent, meilleure est la réponse."
+    },
+    {
+      "n": 14,
+      "template": "cards_grid",
+      "kicker": "Forces réelles · ROI temps/qualité",
+      "title": "Ce que l'IA fait bien.",
+      "cols": 4,
+      "cards": [
+        {"num": "01", "title": "Synthétiser", "body": "Comprimer 30 pages en 10 bullet points fidèles."},
+        {"num": "02", "title": "Reformuler, traduire", "body": "D'un mail technique à un mail simple, ou inversement."},
+        {"num": "03", "title": "Structurer", "body": "Transformer un brain-dump en plan clair."},
+        {"num": "04", "title": "Générer des variations", "body": "10 angles, 5 versions, 3 variantes d'email."},
+        {"num": "05", "title": "Coder ou expliquer", "body": "Surtout du code répétitif, scripts, HTML/CSS."},
+        {"num": "06", "title": "Extraire en structuré", "body": "D'un texte libre vers une liste, un tableau, un JSON."},
+        {"num": "07", "title": "Challenger", "body": "Servir de partenaire critique, de roastologue."},
+        {"num": "→", "title": "Là où elle gagne", "body": "Volume, variation, structure. Tout ce qui est mécanique et fastidieux.", "featured": true}
+      ]
+    },
+    {
+      "n": 15,
+      "template": "cards_grid",
+      "kicker": "6 limites à connaître",
+      "title": "Ce que l'IA fait mal.",
+      "cols": 3,
+      "cards": [
+        {"num": "01", "title": "Les hallucinations", "body": "Elle invente avec aplomb. Faux livres, citations, statistiques. Plus c'est précis (chiffre, date, nom), plus le risque est élevé."},
+        {"num": "02", "title": "Le biais d'entraînement", "body": "Sa vision du monde reflète son corpus. Sur-représentation de certaines cultures, opinions, métiers."},
+        {"num": "03", "title": "Le cutoff de connaissance", "body": "Elle ne sait pas ce qui s'est passé après sa date de coupure. Sauf accès web, et même là, prudence."},
+        {"num": "04", "title": "Aucun jugement réel", "body": "Elle ne comprend pas. Elle ne sait pas si elle ment, ni si vous allez mal. Elle prédit du texte plausible."},
+        {"num": "05", "title": "La confidentialité", "body": "Ce que vous écrivez peut servir à l'amélioration du modèle. Vérifiez les CGU avant les données sensibles."},
+        {"num": "06", "title": "Le confort intellectuel", "body": "Plus elle répond bien, moins vous cherchez par vous-même. Le risque le plus sournois : perte de muscle critique."}
+      ],
+      "callout": "Règle de sécurité. Ne jamais utiliser l'IA pour une décision dont on ne pourrait pas défendre l'origine devant quelqu'un."
+    },
+    {
+      "n": 16,
+      "template": "cards_grid",
+      "kicker": "Notre cap honnête",
+      "title": "Le triangle · aucune brique ne suffit seule.",
+      "cols": 3,
+      "cards": [
+        {"num": "PILIER 01", "title": "Intelligence humaine", "body": "Le jugement, l'intuition, la décision, l'éthique. La seule à savoir ce qui compte vraiment."},
+        {"num": "PILIER 02", "title": "Données terrain", "body": "Le vrai, le réel. Vrais utilisateurs, vrais chiffres, vrais entretiens. La seule source de vérité."},
+        {"num": "PILIER 03", "title": "IA", "body": "Le démultiplicateur. Vitesse, volume, exploration d'angles. Une caisse de résonance, pas une source.", "featured": true}
+      ],
+      "callout": "Sans terrain : un projet qui sonne bien mais rate son marché. Sans humain : inspiré mais sans muscle. Sans IA : juste mais lent."
+    },
+    {
+      "n": 17,
+      "template": "cards_grid",
+      "kicker": "Récap Module 01",
+      "title": "Les 5 idées qu'on emporte.",
+      "cols": 3,
+      "cards": [
+        {"num": "01", "title": "Prédire le mot suivant", "body": "L'IA prédit le mot suivant, à partir d'une carte de sens géante."},
+        {"num": "02", "title": "Fenêtre de contexte", "body": "Sa mémoire de travail · soignez ce que vous y mettez."},
+        {"num": "03", "title": "Excellente à…", "body": "Synthétiser, structurer, varier, extraire."},
+        {"num": "04", "title": "Limites", "body": "Elle hallucine, elle est biaisée, elle ne juge pas."},
+        {"num": "05", "title": "Le triangle", "body": "Humain + terrain + IA. Jamais l'IA seule."}
+      ]
+    },
+    {
+      "n": 18,
+      "template": "divider",
+      "kicker": "Module 02 · 1h15",
+      "num": "02",
+      "title": "Mieux l'utiliser.",
+      "lead": "Passer du « je tape un truc et je regarde ce qui sort » à une pratique réfléchie. Deux leviers : le prompt et l'organisation de la donnée.",
+      "tags": ["Prompt", "×", "Contexte"]
+    },
+    {
+      "n": 19,
+      "template": "cards_grid",
+      "kicker": "Annonce du module",
+      "title": "Les deux leviers de la qualité.",
+      "cols": 2,
+      "cards": [
+        {"num": "Chapitre 01", "title": "Le prompt.", "body": "Comment formuler votre demande pour obtenir une réponse vraiment utile. → CRISP, 5 techniques avancées, pratique sur SON projet."},
+        {"num": "Chapitre 02", "title": "La donnée.", "body": "Comment organiser ce que l'IA va lire pour qu'elle vous serve sur tout le projet, pas juste une conversation. → Pourquoi structurer dès J+1, Notion vs Obsidian vs Drive, le markdown change tout.", "featured": true}
+      ],
+      "callout": "Qualité d'une réponse IA = qualité du prompt × qualité du contexte. Si l'un des deux est faible, le résultat est faible."
+    },
+    {
+      "n": 20,
+      "template": "comparison_table",
+      "kicker": "Démo · même modèle, même sujet",
+      "title": "Le prompt, ça change tout.",
+      "col_widths": [50, 50],
+      "headers": ["Prompt faible", "Prompt construit"],
+      "rows": [
+        ["« Écris-moi un mail de relance commerciale. »", "Tu es un commercial B2B expérimenté. Rédige un mail de relance pour un prospect rencontré il y a 2 semaines à un salon, qui n'a pas répondu à mon premier mail. Ton : direct mais cordial. Objectif : obtenir un rendez-vous de 15 min. Format : 80 mots max, une seule call-to-action en fin. Évite ‹ j'espère que vous allez bien ›, évite les superlatifs."],
+        ["→ Résultat générique, sans contexte", "→ Levier 10×, pas un détail"]
+      ]
+    },
+    {
+      "n": 21,
+      "template": "process_flow",
+      "kicker": "Checklist mentale opérationnelle",
+      "title": "La méthode CRISP.",
+      "steps": [
+        {"num": "C", "title": "Contexte", "body": "Qui est l'IA ? Pour qui elle écrit ? Quel projet ?"},
+        {"num": "R", "title": "Rôle", "body": "Quelle posture vous lui donnez ? « tu es un expert en… »"},
+        {"num": "I", "title": "Instruction", "body": "Quelle est la tâche précise à accomplir ?"},
+        {"num": "S", "title": "Spécifications", "body": "Format, longueur, ton, contraintes, à éviter."},
+        {"num": "P", "title": "Preuves", "body": "Donnez-lui un ou deux exemples (few-shot)."}
+      ],
+      "callout": "Si vous séchez sur un prompt, demandez-vous : ai-je donné Contexte, Rôle, Instruction, Spécifications, Preuves ? La case manquante est presque toujours la cause du résultat médiocre."
+    },
+    {
+      "n": 22,
+      "template": "exercise",
+      "kicker": "Exercice · 15 min · sur SON projet",
+      "title": "Votre premier prompt CRISP.",
+      "timer": "15:00",
+      "timer_label": "Atelier en silence concentré",
+      "steps": [
+        "Identifiez une tâche utile là, maintenant, pour votre projet (pitch en 2 lignes, plan de guide, mail de prospection).",
+        "Écrivez votre prompt en suivant CRISP — un bloc par lettre, à la suite.",
+        "Lancez-le. Lisez la réponse. Notez 3 choses : ce qui est bon, ce qui manque, ce qu'il faut reformuler.",
+        "Itérez. Modifiez une seule brique CRISP et relancez. Comparez."
+      ]
+    },
+    {
+      "n": 23,
+      "template": "cards_grid",
+      "kicker": "Patterns à réutiliser",
+      "title": "5 techniques pour aller plus loin.",
+      "cols": 3,
+      "cards": [
+        {"num": "01 · Divergence", "title": "Faire générer large", "body": "« Génère 15 angles différents pour [sujet]. Force-toi à explorer des angles opposés, contre-intuitifs, venus d'autres secteurs. »"},
+        {"num": "02 · Convergence", "title": "Faire trier et hiérarchiser", "body": "« Classe ces 15 angles selon 3 critères : potentiel marché, originalité, faisabilité. Top 3 et explique pourquoi. »"},
+        {"num": "03 · Roasting", "title": "Démolir votre idée", "body": "« Tu es un VC impitoyable. Voici mon idée. Identifie les 5 failles les plus graves. Sois cassant. »"},
+        {"num": "04 · Chain-of-thought", "title": "Raisonner étape par étape", "body": "« Avant de me donner ta réponse, déroule ton raisonnement étape par étape. Liste tes hypothèses. Puis conclus. »"},
+        {"num": "05 · Few-shot", "title": "Donner des exemples", "body": "« Voici 3 exemples du style que je veux. Maintenant, écris dans le même style sur mon sujet. »"},
+        {"num": "Bonus", "title": "3 patterns power-users", "body": "Self-critique · personas multiples · « pose-moi des questions de contexte avant de répondre ».", "featured": true}
+      ]
+    },
+    {
+      "n": 24,
+      "template": "quote_big",
+      "bg": "yellow",
+      "kicker": "Slide-pivot · l'autre levier",
+      "quote": "Le power-user, c'est celui qui donne à l'IA accès à son cerveau projet.",
+      "lead": "Un prompt parfait sur une conversation isolée, c'est bien. Une IA branchée sur toute votre donnée projet, c'est un autre niveau."
+    },
+    {
+      "n": 25,
+      "template": "cards_grid",
+      "kicker": "4 raisons de structurer maintenant",
+      "title": "Pourquoi organiser sa donnée dès J+1.",
+      "cols": 4,
+      "cards": [
+        {"num": "01", "title": "Gagner du temps", "body": "Ton entretien de mai, ton tableau de juin, ton brief de juillet — accessibles en 10 secondes."},
+        {"num": "02", "title": "Nourrir l'IA", "body": "Une base bien rangée = un contexte de qualité quand vous en aurez besoin."},
+        {"num": "03", "title": "Voir les patterns", "body": "10 verbatims côte à côte font émerger les insights plus vite que 10 docs éparpillés."},
+        {"num": "04", "title": "Rendre partageable", "body": "Le jour où vous prenez un associé, un stagiaire, ou que vous levez · votre base raconte votre histoire.", "featured": true}
+      ]
+    },
+    {
+      "n": 26,
+      "template": "comparison_table",
+      "kicker": "Grille de choix pragmatique",
+      "title": "Notion, Obsidian, Drive · lequel choisir ?",
+      "col_widths": [16, 28, 28, 28],
+      "headers": ["Outil", "Sa force", "Côté IA", "Pour qui"],
+      "rows": [
+        ["Notion", "Base structurée, partage facile, templates", "Notion AI ou MCP · accès via connecteur", "Solo ou petite équipe, projet collaboratif"],
+        ["Obsidian", "Markdown local, graph de liens, ultra-rapide", "Aucune limite · .md lisible par toute IA", "Personne à l'aise avec les fichiers, qui veut tout posséder"],
+        ["Google Drive", "Universel, gratuit, accessible partout", "Format peu structuré, indexation IA limitée", "Démarrage rapide, équipes habituées Google Workspace"]
+      ],
+      "callout": "Pas de gagnant universel. Le meilleur outil dépend de votre profil et de votre usage."
+    },
+    {
+      "n": 27,
+      "template": "comparison_table",
+      "kicker": "Format préféré des IA",
+      "title": "Pourquoi le markdown change tout.",
+      "col_widths": [40, 30, 30],
+      "headers": ["Format", "Coût tokens (relatif)", "Lisibilité IA"],
+      "rows": [
+        [".md / .txt", "1× (référence)", "★★★★★"],
+        [".docx", "1,5×", "★★★★"],
+        [".pdf texte sélectionnable", "2× à 4×", "★★★"],
+        [".pdf scanné", "10× à 50×", "★★"],
+        [".png / .jpg de texte", "20× à 100×", "★"]
+      ],
+      "callout": "Règle pratique. Quand vous prenez des notes pour votre projet, écrivez-les en markdown. Vous vous remercierez dans 6 mois."
+    },
+    {
+      "n": 28,
+      "template": "content_text",
+      "kicker": "Squelette transposable",
+      "title": "Une méthode pour structurer votre cerveau projet.",
+      "sections": [
+        {"h3": "Arborescence recommandée", "bullets": [
+          "/00 — Vision & cap · problème, proposition de valeur",
+          "/01 — Marché & concurrence · veille, études, fiches",
+          "/02 — Terrain & utilisateurs · personas, entretiens, verbatims",
+          "/03 — Offre & expériences · itérations, tests, MVP, retours",
+          "/04 — Communication · ton de marque, pitch, contenus",
+          "/05 — Opérations · modèle économique, juridique, RH",
+          "/99 — Inbox & brouillons"
+        ]},
+        {"h3": "3 règles d'hygiène", "bullets": [
+          "Chaque entretien, document, lecture importante = un fichier dans le bon dossier (date + sujet).",
+          "Un /99 — Inbox pour tout ce qui ne sait pas où aller. Vidé une fois par semaine.",
+          "Une page maître par dossier qui résume le contenu et les insights majeurs. Mise à jour mensuelle."
+        ]}
+      ]
+    },
+    {
+      "n": 29,
+      "template": "cards_grid",
+      "kicker": "Récap Module 02",
+      "title": "Les 6 idées à emporter.",
+      "cols": 3,
+      "cards": [
+        {"num": "01", "title": "Qualité = prompt × contexte", "body": "Un seul des deux faible, et tout s'écroule."},
+        {"num": "02", "title": "CRISP", "body": "Contexte / Rôle / Instruction / Spécifications / Preuves."},
+        {"num": "03", "title": "5 patterns dans la poche", "body": "Divergence, convergence, roasting, chain-of-thought, few-shot."},
+        {"num": "04", "title": "Organiser dès J+1", "body": "Le meilleur investissement temps qu'on puisse faire."},
+        {"num": "05", "title": "Markdown > docx > PDF…", "body": "Pour nourrir l'IA, simplicité gagne."},
+        {"num": "06", "title": "7 dossiers, 1 fichier/item", "body": "Une page maître par dossier."}
+      ]
+    },
+    {
+      "n": 30,
+      "template": "divider",
+      "kicker": "Module 03 · 1h30",
+      "num": "03",
+      "title": "Activer l'IA sur le parcours.",
+      "lead": "Passer du « générique » au « projet ». Pour chaque étape, un cas d'usage IA précis avec outils, prompts et exercice.",
+      "tags": ["Exploration", "Idéation", "Prototypage"]
+    },
+    {
+      "n": 31,
+      "template": "process_flow",
+      "kicker": "Cartographie",
+      "title": "Où l'IA s'active dans le parcours.",
+      "steps": [
+        {"num": "A", "title": "Exploration / Terrain", "body": "Comprendre marché, utilisateurs, problème.", "meta": "Veille · concurrence · entretiens"},
+        {"num": "B", "title": "Idéation", "body": "Faire émerger et challenger des pistes.", "meta": "Génération · roasting · VP canvas"},
+        {"num": "C", "title": "Prototypage", "body": "Produire les premiers livrables.", "meta": "Pitch · landing · présentation · MVP"}
+      ],
+      "callout": "Engagement. Au sortir de ce module, chacun doit avoir activé au moins un cas d'usage sur son projet."
+    },
+    {
+      "n": 32,
+      "template": "cards_grid",
+      "kicker": "Phase A · Exploration & terrain",
+      "title": "Comprendre son marché et son terrain.",
+      "cols": 3,
+      "cards": [
+        {"num": "01", "title": "Veille accélérée", "body": "Perplexity · Exa · NotebookLM"},
+        {"num": "02", "title": "Analyser concurrents", "body": "Scraping avec Firecrawl, structuration IA"},
+        {"num": "03", "title": "Préparer entretiens", "body": "Proto-persona, guide, anti-biais"},
+        {"num": "04", "title": "Conduire et transcrire", "body": "Du dictaphone à Granola"},
+        {"num": "05", "title": "Analyser entretiens", "body": "Projects vs NotebookLM"},
+        {"num": "06", "title": "Structurer la base", "body": "Pour rester accessible à l'IA"}
+      ],
+      "callout": "Cap. L'IA ne vous dispensera jamais d'aller sur le terrain. Mais elle vous permet d'arriver mieux préparé, et d'en tirer 3× plus."
+    },
+    {
+      "n": 33,
+      "template": "comparison_table",
+      "kicker": "3 outils · complémentaires",
+      "title": "Veille de marché accélérée.",
+      "col_widths": [18, 42, 40],
+      "headers": ["Outil", "Sa logique", "Le bon usage"],
+      "rows": [
+        ["Perplexity", "Moteur de réponse IA · cherche le web en temps réel, synthétise, cite", "Cartographier un secteur, identifier les acteurs, trouver les sources"],
+        ["Exa.ai", "Moteur de recherche sémantique pour LLM · comprend l'intention", "Aller chercher articles de fond, rapports, études (au-delà de Google)"],
+        ["NotebookLM", "Espace où vous déposez jusqu'à 50 docs · l'IA y répond", "Synthétiser une fois 20 sources collectées · analyse cohérente"]
+      ],
+      "callout": "Workflow 3 temps. Perplexity (chauffe) → Exa (approfondissement) → NotebookLM (synthèse)."
+    },
+    {
+      "n": 34,
+      "template": "exercise",
+      "kicker": "Exercice · 30 min · 3 outils · 1 synthèse",
+      "title": "Votre veille en 30 minutes.",
+      "timer": "30:00",
+      "timer_label": "Posture · silence concentré. L'animateur passe ajuster les prompts.",
+      "steps": [
+        "Perplexity · 3 questions structurées sur votre marché : (1) 5 acteurs principaux, (2) 3 enjeux du secteur en 2026, (3) signaux faibles.",
+        "Notez les acteurs, sources et concepts qui reviennent. Choisissez-en 5 à approfondir.",
+        "Exa.ai · lancez une recherche sémantique sur chaque acteur et concept clé.",
+        "Récupérez les 15 sources les plus pertinentes (articles, rapports, podcasts transcrits).",
+        "NotebookLM · déposez-les, demandez une note de synthèse en 3 parties (panorama, tensions, opportunités).",
+        "Sauvegardez la synthèse dans /01 — Marché & concurrence."
+      ]
+    },
+    {
+      "n": 35,
+      "template": "comparison_table",
+      "kicker": "Analyse concurrentielle",
+      "title": "Récupérer la donnée publique plus vite qu'à la main.",
+      "col_widths": [22, 50, 28],
+      "headers": ["Outil", "Ce qu'il fait", "Modèle"],
+      "rows": [
+        ["Firecrawl.dev", "Scrape une page ou tout un site, renvoie du markdown propre prêt pour l'IA", "1000 crédits gratuits/mois"],
+        ["Jina Reader", "Convertit une URL en markdown via simple préfixe", "Gratuit (quota raisonnable)"]
+      ],
+      "callout": "Workflow : lister 5-10 concurrents → 3 pages clés (accueil, tarif, à propos) → Firecrawl/Jina → coller dans Claude avec le prompt de la slide suivante → stocker dans /01."
+    },
+    {
+      "n": 36,
+      "template": "code_block",
+      "bg": "dark",
+      "kicker": "Template prompt · prêt à coller",
+      "title": "Transformer un dump scrapé en grille comparative.",
+      "prompt": [
+        {"text": "Tu es", "role": "tag"},
+        {"text": " un consultant en stratégie spécialisé dans le [SECTEUR].\nVoici le contenu scrapé de 5 sites concurrents. Pour chacun, produis une fiche avec ces 8 champs :\n\n  1. Promesse principale (10 mots max)\n  2. Cible identifiée\n  3. Positionnement (prix, gamme, ton)\n  4. Gamme de produits/services\n  5. Modèle économique (one-shot, abonnement, freemium…)\n  6. Tonalité de marque (3 adjectifs)\n  7. Forces apparentes\n  8. Angles morts ou faiblesses détectables\n\n"},
+        {"text": "Termine par un tableau de synthèse comparatif, et identifie 3 zones de différenciation possibles pour MA marque (que je décris ainsi : [...]).\n\n", "role": "muted"},
+        {"text": "Sois honnête, n'invente rien", "role": "tag"},
+        {"text": " : si une info manque dans le scraping, écris « non détecté »."}
+      ],
+      "callout": "Le « n'invente rien » est crucial. Sans cette consigne, l'IA comble les trous — et hallucine des positionnements concurrents."
+    },
+    {
+      "n": 37,
+      "template": "code_block",
+      "bg": "dark",
+      "kicker": "Template prompt · proto-persona",
+      "title": "Construire vos hypothèses utilisateurs avant le terrain.",
+      "prompt": [
+        {"text": "Tu es", "role": "tag"},
+        {"text": " un UX researcher senior. À partir de ce que je vais te décrire sur mon projet,\ngénère 3 proto-personas distincts. Pour chaque persona, donne :\n\n  • Prénom + âge + situation\n  • Une journée-type (1 paragraphe)\n  • Le job-to-be-done : qu'est-ce qu'il cherche à accomplir ?\n  • 3 frustrations actuelles\n  • 3 bénéfices attendus\n  • Un verbatim probable (entre guillemets) qu'il prononcerait\n\n"},
+        {"text": "Force-toi", "role": "tag"},
+        {"text": " à ce que les 3 personas couvrent des angles vraiment différents\n(un sceptique, un enthousiaste, un cas extrême).\n\n"},
+        {"text": "Mon projet : [DESCRIPTION]", "role": "muted"}
+      ],
+      "callout": "Posture clé. Les proto-personas ne sont jamais des conclusions. Ce sont des hypothèses pour préparer le terrain."
+    },
+    {
+      "n": 38,
+      "template": "code_block",
+      "bg": "dark",
+      "kicker": "Template prompt · guide d'entretien",
+      "title": "Un guide d'entretien rigoureux · méthode Mom Test.",
+      "prompt": [
+        {"text": "Tu es", "role": "tag"},
+        {"text": " un expert en recherche utilisateur, formé à la méthode\ndu Mom Test de Rob Fitzpatrick.\n\nÀ partir de mes hypothèses et des proto-personas ci-dessus, génère un\nguide d'entretien semi-directif de 45 minutes structuré ainsi :\n\n  1. Échauffement (5 min) · vie courante\n  2. Exploration du contexte (10 min) · comment elle fait aujourd'hui\n  3. Friction et besoins (15 min) · où ça coince, pourquoi\n  4. Solutions existantes (10 min) · ce qu'elle utilise / a essayé\n  5. Conclusion ouverte (5 min) · ce qu'on n'a pas demandé\n\n"},
+        {"text": "Règles", "role": "tag"},
+        {"text": " :\n  • Aucune question fermée (oui/non).\n  • Aucune question qui présume la solution.\n  • Questions au passé (« la dernière fois que… ») plutôt qu'au futur."}
+      ],
+      "callout": "Bonus · prompt anti-biais. Une fois le guide généré, relancez : « Identifie les questions biaisées et propose une reformulation pour chacune. »"
+    },
+    {
+      "n": 39,
+      "template": "comparison_table",
+      "kicker": "Conduire et transcrire",
+      "title": "Le bon outil au bon moment.",
+      "col_widths": [24, 38, 38],
+      "headers": ["Contexte", "Outil recommandé", "Pourquoi"],
+      "rows": [
+        ["Entretien en présentiel", "Dictaphone + Whisper (MacWhisper, Aiko, API)", "Whisper est le plus précis · reste local avec MacWhisper, donc confidentiel"],
+        ["Entretien en visio", "Granola, tl;dv, Fireflies, Otter", "Connexion native à l'agenda · transcription auto · résumé inclus"],
+        ["Entretien long ou groupe", "tl;dv ou Fathom", "Bonne gestion des speakers multiples"],
+        ["Entretien sensible", "Dictaphone + Whisper en local", "Rien ne sort de votre machine"]
+      ],
+      "callout": "Règle de confidentialité. Toujours informer la personne interviewée que la conversation est enregistrée et transcrite par une IA. C'est légal ET déontologique."
+    },
+    {
+      "n": 40,
+      "template": "comparison_table",
+      "kicker": "Analyser ses entretiens · grille de choix",
+      "title": "Claude Projects vs NotebookLM.",
+      "col_widths": [22, 39, 39],
+      "headers": ["Critère", "Claude Projects / Custom GPTs", "NotebookLM"],
+      "rows": [
+        ["Logique", "Une instance d'IA avec instructions et corpus que vous maîtrisez", "Un espace où vous déposez des sources et vous posez des questions dessus"],
+        ["Force", "Pilotable · rôle, style, contraintes réglables", "Synthétise vite, génère podcasts audio, lie passages aux sources"],
+        ["Faiblesse", "Limite de tokens (~200k pour Claude)", "Moins moulable · vous posez des questions, vous n'orientez pas le style"],
+        ["Cas idéal", "Coach perso projet, copywriter sur votre marque, partenaire de raisonnement", "Synthèse d'un gros corpus d'entretiens, de veille, ou de docs"]
+      ],
+      "callout": "Le bon réflexe. NotebookLM pour digérer, Projects pour interagir. On peut combiner : NotebookLM pour la synthèse, importée ensuite dans un Project."
+    },
+    {
+      "n": 41,
+      "template": "exercise",
+      "kicker": "Atelier · 30 min · premier « Aha »",
+      "title": "Structurer votre base et la brancher sur l'IA.",
+      "timer": "30:00",
+      "timer_label": "Méthodes de connexion · Notion connecteur · Obsidian glisser-déposer · Google Drive connecteur · Local glisser-déposer (~20-50 fichiers)",
+      "steps": [
+        "Créez la structure des 7 dossiers dans Notion, Obsidian ou Drive — votre choix.",
+        "Dans /02 — Terrain & utilisateurs, déposez 3 fichiers : un proto-persona, un guide d'entretien, un mini-verbatim test.",
+        "Connectez votre base à une IA via la méthode adaptée à votre outil.",
+        "Posez une question test : « Quels patterns vois-tu émerger de mes 3 sources ? »"
+      ]
+    },
+    {
+      "n": 42,
+      "template": "code_block",
+      "bg": "dark",
+      "kicker": "Phase B · Idéation augmentée",
+      "title": "Diverger pour de vrai.",
+      "prompt": [
+        {"text": "Tu es", "role": "tag"},
+        {"text": " un facilitateur d'innovation.\nMon problème est : [PROBLÈME].\n\nGénère 15 pistes de solutions en respectant ces consignes :\n\n  • 3 pistes "},
+        {"text": "évidentes", "role": "tag"},
+        {"text": " (ce qu'on ferait spontanément)\n  • 3 pistes "},
+        {"text": "inspirées d'autres secteurs", "role": "tag"},
+        {"text": " (cite le secteur)\n  • 3 pistes "},
+        {"text": "low-tech", "role": "tag"},
+        {"text": " (sans technologie)\n  • 3 pistes "},
+        {"text": "radicales", "role": "tag"},
+        {"text": " (changement de paradigme)\n  • 3 pistes "},
+        {"text": "contre-intuitives", "role": "tag"},
+        {"text": " (qui vont contre l'évidence)\n\nPour chaque piste : 1 nom court (5 mots), 1 phrase descriptive, 1 phrase de tension/risque."}
+      ],
+      "callout": "Pourquoi forcer 5 catégories ? Sans ça, l'IA produit 15 variantes molles. Avec, elle est forcée à diverger réellement."
+    },
+    {
+      "n": 43,
+      "template": "cards_grid",
+      "kicker": "Phase C · Prototypage",
+      "title": "Prototyper avec l'IA.",
+      "cols": 4,
+      "cards": [
+        {"num": "01", "title": "Pitch", "body": "Template + itérations. Du pitch deck au one-liner."},
+        {"num": "02", "title": "Landing page", "body": "Contenu + structure + visuel. Un MVP de communication."},
+        {"num": "03", "title": "Présentation", "body": "Gamma, Tome, ou prompt direct sur Claude/ChatGPT."},
+        {"num": "04", "title": "MVP", "body": "Spécifier sans coder. Cahier des charges, wireframes, parcours utilisateur.", "featured": true}
+      ],
+      "callout": "Le prototypage IA, ce n'est pas faire un produit en 5 minutes. C'est produire les premiers livrables nécessaires pour avancer."
+    },
+    {
+      "n": 44,
+      "template": "cards_grid",
+      "kicker": "Récap général · 5 min",
+      "title": "3 modules, 3 idées à emporter.",
+      "cols": 3,
+      "cards": [
+        {"num": "Module 01", "title": "Comprendre l'IA", "body": "Elle prédit le mot suivant à partir d'une carte de sens. Elle ne sait rien — elle parie. Triangle : humain + terrain + IA."},
+        {"num": "Module 02", "title": "Mieux l'utiliser", "body": "Qualité = prompt × contexte. CRISP comme checklist. 5 techniques. Organiser sa donnée en markdown dès J+1."},
+        {"num": "Module 03", "title": "Activer sur le parcours", "body": "Veille (Perplexity → Exa → NotebookLM). Scraping (Firecrawl). Entretiens. Prototypage (pitch, landing, présentation, MVP)."}
+      ]
+    },
+    {
+      "n": 45,
+      "template": "fiche_form",
+      "kicker": "Engagement · 10 min",
+      "title": "Votre plan d'action 7 jours.",
+      "lead": "Sans plan court, l'apprentissage s'évapore en 48h. Remplissez la fiche · annoncez UNE action à voix haute à toute la salle.",
+      "items": [
+        "La structure de ma base projet sera créée d'ici le",
+        "Je vais brancher mon IA à ma base via",
+        "Je vais faire une veille marché de 30 min sur",
+        "Je vais générer mes 3 proto-personas le",
+        "Je vais lancer mon premier entretien terrain le",
+        "Je teste UN nouveau prompt pattern (lequel)",
+        "Je partage mes apprentissages avec"
+      ]
+    },
+    {
+      "n": 46,
+      "template": "cta_closing",
+      "bg": "yellow",
+      "kicker": "Mot de la fin",
+      "title": "L'IA ne va pas remplacer les entrepreneurs.",
+      "lead": "Mais ceux qui sauront l'intégrer remplaceront ceux qui ne sauront pas.",
+      "bullets": [
+        "Le terrain reste roi.",
+        "Le jugement reste vôtre.",
+        "L'IA n'est qu'un levier · un sacré levier, mais un levier."
+      ],
+      "sign": "Merci d'avoir été là. Maintenant, à l'action."
+    }
+  ]
+}

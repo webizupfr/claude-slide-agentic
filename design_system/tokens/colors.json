@@ -1,0 +1,53 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "meta": {
+    "brand": "Impulsion",
+    "version": "1.0.0",
+    "lastUpdated": "2026-04-22",
+    "colorSpace": "OKLCH",
+    "ratio": "70/20/10 neutrals/navy/yellow"
+  },
+  "navy": {
+    "950": { "hex": "#0F1420", "oklch": "oklch(16% 0.04 258)", "role": "ultra-dark, code backgrounds, immersive sections" },
+    "900": { "hex": "#1A2335", "oklch": "oklch(22% 0.05 258)", "role": "primary dark, hero bg, editorial sections, text on light surfaces" },
+    "700": { "hex": "#2C3652", "oklch": "oklch(30% 0.07 258)", "role": "hover navy, secondary dark" },
+    "500": { "hex": "#525E7D", "oklch": "oklch(45% 0.06 258)", "role": "secondary text on light backgrounds" },
+    "200": { "hex": "#C6CBD5", "oklch": "oklch(85% 0.02 258)", "role": "subtle borders, dividers" },
+    "100": { "hex": "#E2E4EA", "oklch": "oklch(93% 0.012 258)", "role": "very subtle backgrounds" },
+    "50":  { "hex": "#F2F3F5", "oklch": "oklch(97% 0.01 258)", "role": "surface alternative for section variation" }
+  },
+  "yellow": {
+    "400": { "hex": "#FCD62C", "oklch": "oklch(89% 0.17 93)", "role": "brand accent, primary CTA bg, structural filets, key figures, priority signal" },
+    "500": { "hex": "#F5C72B", "oklch": "oklch(84% 0.18 88)", "role": "hover state on primary CTA" },
+    "600": { "hex": "#D9A61A", "oklch": "oklch(74% 0.18 80)", "role": "active/pressed state on primary CTA" }
+  },
+  "surface": {
+    "50":  { "hex": "#FEFEFE", "oklch": "oklch(99% 0.003 258)", "role": "main background (white tinted navy)" },
+    "100": { "hex": "#F6F6F7", "oklch": "oklch(97% 0.005 258)", "role": "cards, secondary panels, breathing zones" },
+    "200": { "hex": "#E9EAEC", "oklch": "oklch(93% 0.008 258)", "role": "alternating section backgrounds" }
+  },
+  "text": {
+    "primary":   { "hex": "#1C222D", "oklch": "oklch(17% 0.02 258)", "role": "titles, main text on light surfaces" },
+    "secondary": { "hex": "#595F73", "oklch": "oklch(42% 0.03 258)", "role": "supporting text, body paragraphs" },
+    "tertiary":  { "hex": "#8B91A1", "oklch": "oklch(60% 0.02 258)", "role": "captions, labels, discreet mentions" },
+    "onNavy":      { "hex": "#FFFFFF", "rgba": "rgba(255,255,255,1)", "role": "main text on navy backgrounds" },
+    "mutedOnNavy": { "rgba": "rgba(255,255,255,0.7)", "role": "subtext on navy backgrounds" }
+  },
+  "semantic": {
+    "success": { "hex": "#1D9E75", "oklch": "oklch(58% 0.13 145)", "role": "success states, validation, received payments" },
+    "error":   { "hex": "#D22F2F", "oklch": "oklch(55% 0.19 25)",  "role": "errors, delays, dangers" },
+    "warning": { "hex": "#D89B35", "oklch": "oklch(73% 0.14 65)",  "role": "warnings, pending states" },
+    "info":    { "hex": "#378ADD", "oklch": "oklch(60% 0.09 240)", "role": "info, neutral highlights" }
+  },
+  "borders": {
+    "subtle": "color-mix(in oklch, #1A2335 10%, transparent)",
+    "strong": "color-mix(in oklch, #1A2335 30%, transparent)"
+  },
+  "forbidden": [
+    "text-yellow on white/surface backgrounds (contrast 1.5:1, WCAG AA fail)",
+    "glow shadows like shadow-[0_0_Xpx_rgba(yellow,...)]",
+    "gradient text (background-clip: text)",
+    "yellow as dominant background on content slides/sections (>40% of view)",
+    "pure black #000 or pure white #FFF (always tint toward navy)"
+  ]
+}

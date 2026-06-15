@@ -1,0 +1,14 @@
+{
+  "name": "slide-agentic",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Générateur de présentations HTML + PPTX Impulsion.",
+  "type": "module",
+  "scripts": {
+    "sync-tokens": "node scripts/sync-tokens.mjs",
+    "check-tokens": "node scripts/sync-tokens.mjs && git diff --exit-code design_system/colors_and_type.css COMPONENT-LIBRARY/_base.css design_system/DESIGN-TOKENS.generated.md",
+    "render-html": "node scripts/render-html.mjs",
+    "render": "node scripts/render.mjs",
+    "validate": "node scripts/validate-deck.mjs"
+  }
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composant — cta-massive</title>
+  <!--
+    ═══════════════════════════════════════════════════════════
+    META
+    ═══════════════════════════════════════════════════════════
+    Nom : cta-massive
+    Description : Section pleine largeur fond yellow-400, padding section-lg.
+                  H2 General Sans 600 navy-900 max 20ch. Sous-titre Inter 19px
+                  navy-700. CTA primary navy-900 fond avec halo shadow-3 (exception
+                  unique du design system). Middle dot · obligatoire dans le label.
+    Usage typique : avant-dernière slide d'une présentation Impulsion
+    Props éditables : h2, .lead, .cta-button (label avec middle dot)
+    Compatible avec : thank-you (après), value-prop (avant)
+    ═══════════════════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="./_base.css">
+  <style>
+    body { background: var(--surface-50); }
+    .slide-cta {
+      min-height: 100vh;
+      background: var(--yellow-400);
+      padding: var(--section-lg) var(--gutter-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-cta::before,
+    .slide-cta::after {
+      content: "";
+      position: absolute;
+      left: var(--gutter-x);
+      right: var(--gutter-x);
+      height: 2px;
+      background: var(--navy-900);
+      opacity: 0.15;
+    }
+    .slide-cta::before { top: 40px; }
+    .slide-cta::after { bottom: 40px; }
+    .cta-inner {
+      max-width: var(--mw-content);
+      width: 100%;
+      margin-inline: auto;
+      text-align: center;
+      position: relative;
+    }
+    .cta-inner .kicker { color: var(--navy-700); }
+    .cta-inner .kicker::before { background: var(--navy-900); }
+    .cta-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 6.4vw, 88px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: var(--navy-900);
+      margin: 24px auto 24px;
+      max-width: 20ch;
+    }
+    .cta-lead {
+      font-family: var(--font-body);
+      font-size: clamp(17px, 1.6vw, 19px);
+      line-height: 1.55;
+      color: var(--navy-700);
+      max-width: 52ch;
+      margin: 0 auto 48px;
+    }
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 64px;
+      padding: 0 36px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 17px;
+      background: var(--navy-900);
+      color: var(--yellow-400);
+      border: none;
+      border-radius: var(--r-2xl);
+      cursor: pointer;
+      box-shadow: var(--shadow-3);
+      transition:
+        background var(--dur-fast) var(--ease-out),
+        transform var(--dur-base) var(--ease-out);
+    }
+    .cta-button:hover { background: var(--navy-700); }
+    .cta-button:focus-visible {
+      outline: 3px solid var(--navy-900);
+      outline-offset: 4px;
+    }
+    .cta-button .arrow {
+      display: inline-flex;
+      transition: transform var(--dur-base) var(--ease-out);
+    }
+    .cta-button:hover .arrow { transform: translateX(4px); }
+    .cta-meta {
+      margin-top: 28px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--navy-700);
+    }
+    .cta-meta a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    @media (max-width: 768px) {
+      .cta-button { width: 100%; height: 56px; font-size: 15px; padding: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══ DEMO ═══ -->
+  <section class="slide-cta">
+    <div class="cta-inner">
+      <span class="kicker animate-item">Vous voulez structurer votre boîte ?</span>
+      <h2 class="cta-h2 animate-item">On en parle 30 minutes. Sans engagement.</h2>
+      <p class="cta-lead animate-item">
+        Un constat partagé. Un plan d'action concret. Vous repartez avec un document d'une page,
+        que vous mettiez en œuvre avec nous ou tout seul.
+      </p>
+      <button class="cta-button animate-item">
+        Diagnostic gratuit · 30 min
+        <span class="arrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </button>
+      <p class="cta-meta animate-item">
+        arthur@impulsion.studio · <a href="https://impulsion.studio">impulsion.studio</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SNIPPET — à copier-coller dans une slide
+       ═══════════════════════════════════════════════════════════
+  <section class="slide slide-cta">
+    <div class="cta-inner">
+      <span class="kicker animate-item">[KICKER]</span>
+      <h2 class="cta-h2 animate-item">[H2 question d'engagement]</h2>
+      <p class="cta-lead animate-item">[PROMESSE concrète, sans hyperbole]</p>
+      <button class="cta-button animate-item">
+        Diagnostic gratuit · 30 min
+        <span class="arrow">→</span>
+      </button>
+      <p class="cta-meta animate-item">arthur@impulsion.studio · impulsion.studio</p>
+    </div>
+  </section>
+  ═══════════════════════════════════════════════════════════ -->
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.animate-item').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

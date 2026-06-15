@@ -1,0 +1,94 @@
+{
+  "title": "Démo · 4 nouveaux templates v2.1",
+  "subject": "Test Chantier 5",
+  "author": "Impulsion",
+  "date": "2026-05-23",
+  "slides": [
+    {
+      "n": 1,
+      "template": "cover_hero",
+      "kicker": "Démo · Chantier 5",
+      "title": "4 nouveaux templates en action.",
+      "title_accent": "templates en action",
+      "lead": "Bar chart · Timeline · Agent loop · Device mockup. Test de parité HTML ⇄ PPTX.",
+      "stats": [
+        { "num": "4", "label": "templates ajoutés" },
+        { "num": "100%", "label": "parité HTML/PPTX" },
+        { "num": "0", "label": "régression détectée" }
+      ]
+    },
+    {
+      "n": 2,
+      "template": "bar_chart",
+      "kicker": "Test 1/4 · charts data",
+      "title": "Adoption par équipe (Q2 2026).",
+      "unit": "%",
+      "data": [
+        { "label": "Commercial",    "value": 87 },
+        { "label": "Marketing",     "value": 64, "featured": true },
+        { "label": "Produit",       "value": 58 },
+        { "label": "Opérations",    "value": 41 },
+        { "label": "Direction",     "value": 29 }
+      ],
+      "axis_min": 0,
+      "axis_max": 100,
+      "callout": "Le marketing a dépassé l'objectif de 50% fixé en début d'année."
+    },
+    {
+      "n": 3,
+      "template": "timeline",
+      "kicker": "Test 2/4 · structures denses",
+      "title": "Le chemin jusqu'au MVP.",
+      "milestones": [
+        { "date": "Mai", "title": "Découverte terrain",  "body": "10 entretiens utilisateurs + cartographie concurrence.", "done": true },
+        { "date": "Juin", "title": "Prototype v1",        "body": "MVP testé sur 3 clients pilotes.", "done": true },
+        { "date": "Juil.", "title": "Itération produit",  "body": "Retours intégrés, parcours simplifié." },
+        { "date": "Sept.", "title": "Lancement public",   "body": "Mise en production + onboarding 20 clients." }
+      ],
+      "callout": "4 mois entre découverte terrain et lancement public, en gardant le terrain en boucle."
+    },
+    {
+      "n": 4,
+      "template": "agent_loop",
+      "kicker": "Test 3/4 · animations IA",
+      "title": "Comment votre App Métier apprend.",
+      "center_label": "Cycle",
+      "nodes": [
+        { "title": "Observer", "body": "Capter les signaux terrain en continu." },
+        { "title": "Analyser", "body": "Détecter les patterns émergents.", "featured": true },
+        { "title": "Décider",  "body": "Choisir l'action prioritaire à pousser." },
+        { "title": "Agir",     "body": "Déclencher le workflow approprié." }
+      ],
+      "callout": "Boucle activée 100×/jour. Vous gardez la main sur les décisions importantes."
+    },
+    {
+      "n": 5,
+      "template": "device_mockup",
+      "kicker": "Test 4/4 · mockups produit",
+      "title": "L'App Métier en action.",
+      "device": "macbook",
+      "screen_title": "Dashboard commercial",
+      "screen_body": "Flux temps réel · alertes priorité",
+      "features": [
+        { "title": "Flux auto",      "body": "Vos opportunités classées sans rien renseigner à la main." },
+        { "title": "Alertes priorité",   "body": "Le plus urgent en haut, toujours. Pas besoin de chercher." },
+        { "title": "Génération de devis","body": "30 secondes pour un devis propre, depuis n'importe où." }
+      ],
+      "callout": "MVP livré en 4 semaines. 3 200 € HT."
+    },
+    {
+      "n": 6,
+      "template": "cta_closing",
+      "bg": "yellow",
+      "kicker": "Conclusion",
+      "title": "4 nouveaux templates.",
+      "lead": "La bibliothèque passe de 12 à 16 templates utilisables. Ajouter le suivant prend ~1h via @component-builder.",
+      "bullets": [
+        "Parité HTML ⇄ PPTX préservée.",
+        "Validator détecte les abus de limites.",
+        "PATTERNS.md prêt pour les retours d'expérience."
+      ],
+      "sign": "Diagnostic gratuit · 30 min"
+    }
+  ]
+}

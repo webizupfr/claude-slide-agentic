@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impulsion · Structurez votre boîte. Puis passez à l'ère de l'IA.</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      --navy-900: oklch(22% 0.05 258);
+      --navy-700: oklch(30% 0.07 258);
+      --navy-500: oklch(45% 0.06 258);
+      --yellow-400: oklch(89% 0.17 93);
+      --yellow-500: oklch(84% 0.18 88);
+      --yellow-on-navy: oklch(89% 0.17 93);
+      --surface-50: oklch(99% 0.003 258);
+      --surface-100: oklch(97% 0.005 258);
+      --text-primary: oklch(17% 0.02 258);
+      --text-secondary: oklch(40% 0.03 258);
+      --text-tertiary: oklch(60% 0.02 258);
+      --border: color-mix(in oklch, var(--navy-900) 10%, transparent);
+      --font-display: "General Sans", sans-serif;
+      --font-body: "Inter", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.55; color: var(--text-primary); background: var(--surface-50); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font: inherit; border: none; background: none; padding: 0; color: inherit; }
+    h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    .container { max-width: 1200px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
+
+    /* NAV on dark hero */
+    .nav {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 50;
+      height: 72px; display: flex; align-items: center;
+    }
+    .nav-inner { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; color: white; }
+    .logo-mark { width: 22px; height: 22px; background: var(--yellow-400); border-radius: 5px; }
+    .nav-links { display: none; gap: 4px; }
+    .nav-links a { padding: 10px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: color-mix(in oklch, white 75%, transparent); }
+    .nav-links a:hover { color: white; background: color-mix(in oklch, white 10%, transparent); }
+    @media (min-width: 880px) { .nav-links { display: flex; } }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 14px; height: 42px; padding: 0 18px; border-radius: 9px; transition: background 150ms, color 150ms, border-color 150ms; white-space: nowrap; }
+    .btn-primary { background: var(--yellow-400); color: var(--navy-900); }
+    .btn-primary:hover { background: var(--yellow-500); }
+    .btn-outline-white { color: white; border: 1px solid color-mix(in oklch, white 30%, transparent); }
+    .btn-outline-white:hover { background: color-mix(in oklch, white 10%, transparent); }
+    .btn-lg { height: 52px; padding: 0 26px; font-size: 15px; font-weight: 600; }
+
+    /* HERO DARK avec noeuds orbitants */
+    .hero {
+      position: relative;
+      background: var(--navy-900);
+      color: white;
+      padding-top: 130px;
+      padding-bottom: clamp(72px, 9vw, 130px);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 60% 70% at 30% 30%, black 40%, transparent 100%);
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; }
+    @media (min-width: 1000px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 60px; } }
+
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px;
+      background: color-mix(in oklch, var(--yellow-400) 15%, transparent);
+      border: 1px solid color-mix(in oklch, var(--yellow-400) 40%, transparent);
+      color: var(--yellow-400);
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      border-radius: 999px;
+      margin-bottom: 28px;
+    }
+    .badge-pill svg { flex-shrink: 0; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(38px, 5.4vw, 72px); font-weight: 600; line-height: 1.02; letter-spacing: -0.028em; margin-bottom: 20px; color: white; }
+    .hero h1 .accent { color: var(--yellow-400); display: block; }
+    .hero .lead { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: color-mix(in oklch, white 78%, transparent); max-width: 54ch; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-top: 28px; border-top: 1px solid color-mix(in oklch, white 14%, transparent); max-width: 620px; }
+    .stat-val { display: block; font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -0.025em; color: var(--yellow-400); margin-bottom: 4px; }
+    .stat-lbl { font-size: 13px; color: color-mix(in oklch, white 68%, transparent); line-height: 1.3; }
+
+    /* HERO VISUAL — nodes orbitants */
+    .hero-visual { position: relative; aspect-ratio: 1 / 1; max-width: 460px; margin-inline: auto; }
+    .nodes {
+      position: relative; width: 100%; height: 100%;
+    }
+    .node {
+      position: absolute;
+      display: grid; place-items: center;
+      background: var(--navy-700);
+      border: 1px solid color-mix(in oklch, white 12%, transparent);
+      border-radius: 14px;
+      color: white;
+      width: 72px; height: 72px;
+    }
+    .node.center {
+      left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 108px; height: 108px;
+      background: var(--yellow-400);
+      color: var(--navy-900);
+      border: none;
+      border-radius: 22px;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    .node.n1 { left: 10%; top: 18%; animation: float1 6s ease-in-out infinite; }
+    .node.n2 { right: 8%; top: 28%; animation: float2 7s ease-in-out infinite; }
+    .node.n3 { right: 12%; bottom: 22%; animation: float1 6.5s ease-in-out infinite; }
+    .node.n4 { left: 14%; bottom: 28%; animation: float2 8s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.03)} }
+    @keyframes float1 { 0%,100%{transform:translateY(-6px)} 50%{transform:translateY(6px)} }
+    @keyframes float2 { 0%,100%{transform:translateY(6px)} 50%{transform:translateY(-6px)} }
+    .lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .lines path { stroke: color-mix(in oklch, white 25%, transparent); stroke-width: 1.5; stroke-dasharray: 4 5; fill: none; }
+
+    /* MARQUEE LOGOS */
+    .marquee { background: white; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; padding: 20px 0; }
+    .marquee-track {
+      display: flex; gap: 72px; align-items: center; white-space: nowrap;
+      animation: scroll 30s linear infinite;
+    }
+    @keyframes scroll { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+    .marquee-item { display: inline-flex; align-items: center; gap: 10px; color: var(--text-secondary); }
+    .marquee-item .dot { width: 8px; height: 8px; background: var(--yellow-400); border-radius: 50%; flex-shrink: 0; }
+    .marquee-item span { font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      .node.center, .node.n1, .node.n2, .node.n3, .node.n4 { animation: none !important; }
+    }
+
+    /* THÈSE éditorial navy -> cards colorées */
+    .thesis { padding-block: clamp(72px, 8vw, 120px); background: var(--surface-100); }
+    .thesis-head { max-width: 740px; margin-bottom: 48px; }
+    .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 16px; }
+    .kicker::before { content: ""; display: inline-block; width: 28px; height: 2px; background: var(--yellow-400); }
+    .kicker.on-dark { color: color-mix(in oklch, white 80%, transparent); }
+    .thesis h2 { font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .thesis h2 .hl { background: linear-gradient(transparent 65%, var(--yellow-400) 65%); padding: 0 0.1em; }
+    .thesis-head p { color: var(--text-secondary); font-size: 17px; max-width: 58ch; }
+    .method-4 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 760px) { .method-4 { grid-template-columns: repeat(4, 1fr); } }
+    .method-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: background 200ms, color 200ms;
+      cursor: default;
+    }
+    .method-card:hover { background: var(--navy-900); color: white; }
+    .method-card:hover .mn { color: var(--yellow-400); }
+    .method-card:hover .mn-del { color: color-mix(in oklch, white 70%, transparent); }
+    .mn { font-family: var(--font-display); font-size: 36px; font-weight: 700; letter-spacing: -0.03em; color: var(--yellow-500); line-height: 1; margin-bottom: 16px; transition: color 200ms; }
+    .mn-name { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    .mn-del { font-size: 13px; color: var(--text-secondary); line-height: 1.45; transition: color 200ms; }
+
+    /* OFFRES — 2 cards couleurs contrastées avec hover swap */
+    .offers { padding-block: clamp(72px, 8vw, 120px); }
+    .section-head { max-width: 720px; margin-bottom: 48px; }
+    .section-head h2 { font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .section-head p { color: var(--text-secondary); font-size: 17px; }
+    .offer-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 880px) { .offer-2 { grid-template-columns: 1fr 1fr; gap: 20px; } }
+    .offer-big {
+      position: relative;
+      border-radius: 24px;
+      padding: 36px;
+      transition: background 250ms, color 250ms;
+      display: flex; flex-direction: column;
+      min-height: 420px;
+      overflow: hidden;
+    }
+    .offer-big.formation { background: var(--surface-100); color: var(--text-primary); }
+    .offer-big.formation:hover { background: var(--navy-900); color: white; }
+    .offer-big.studio { background: var(--navy-900); color: white; }
+    .offer-big.studio:hover { background: var(--yellow-400); color: var(--navy-900); }
+    .offer-big .k {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: white; color: var(--navy-900);
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 28px;
+      align-self: flex-start;
+      transition: background 250ms, color 250ms;
+    }
+    .offer-big.studio .k { background: color-mix(in oklch, white 12%, transparent); color: white; }
+    .offer-big.studio:hover .k { background: color-mix(in oklch, var(--navy-900) 15%, transparent); color: var(--navy-900); }
+    .offer-big.formation:hover .k { background: color-mix(in oklch, white 12%, transparent); color: white; }
+    .offer-big h3 { font-family: var(--font-display); font-size: 36px; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .offer-big p { font-size: 16px; line-height: 1.55; max-width: 42ch; opacity: 0.8; margin-bottom: 36px; }
+    .offer-specs-2 { display: grid; gap: 6px; margin-bottom: 28px; font-size: 13px; }
+    .offer-specs-2 li { display: flex; gap: 8px; }
+    .offer-specs-2 li::before { content: "→"; flex-shrink: 0; }
+    .offer-big .foot-row {
+      margin-top: auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid color-mix(in oklch, currentColor 12%, transparent);
+    }
+    .offer-big .arrow-btn {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--yellow-400); color: var(--navy-900);
+      display: grid; place-items: center;
+      transition: transform 200ms;
+    }
+    .offer-big.studio:hover .arrow-btn { background: var(--navy-900); color: white; }
+    .offer-big:hover .arrow-btn { transform: translateX(4px); }
+
+    /* CAS CLIENT — bloc large avec screenshot mock */
+    .case-showcase { padding-block: clamp(72px, 8vw, 120px); background: var(--surface-100); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .case-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+    @media (min-width: 1000px) { .case-grid { grid-template-columns: 0.85fr 1.15fr; gap: 56px; } }
+    .case-meta .tag { display: inline-block; padding: 4px 10px; background: var(--navy-900); color: var(--yellow-400); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 4px; margin-bottom: 14px; }
+    .case-meta h2 { font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 38px); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .case-meta > p { color: var(--text-secondary); font-size: 16px; margin-bottom: 24px; }
+    .case-kpis { display: grid; grid-template-columns: 1fr; gap: 14px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .case-kpis .line { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: baseline; font-size: 14px; }
+    .case-kpis .line b { font-family: var(--font-display); color: var(--navy-900); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+    .case-kpis .line span { color: var(--text-secondary); }
+    .case-visual { background: var(--navy-900); border-radius: 20px; padding: 24px; color: white; position: relative; overflow: hidden; }
+    .case-visual .label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--yellow-400); margin-bottom: 10px; }
+    .case-visual .title { font-family: var(--font-display); font-size: 20px; font-weight: 600; margin-bottom: 14px; }
+    .dash-bars { display: grid; gap: 6px; margin-bottom: 16px; }
+    .dash-bar { height: 22px; background: color-mix(in oklch, white 10%, transparent); border-radius: 4px; position: relative; overflow: hidden; }
+    .dash-bar::before { content: ""; position: absolute; top: 0; bottom: 0; background: var(--yellow-400); border-radius: 3px; }
+    .dash-bar.b1::before { left: 8%; width: 62%; }
+    .dash-bar.b2::before { left: 28%; width: 38%; background: color-mix(in oklch, var(--yellow-400) 70%, var(--navy-700)); }
+    .dash-bar.b3::before { left: 12%; width: 72%; }
+    .dash-bar.b4::before { left: 40%; width: 45%; background: color-mix(in oklch, var(--yellow-400) 60%, var(--navy-700)); }
+    .dash-bar.b5::before { left: 5%; width: 55%; }
+    .dash-legend { display: flex; justify-content: space-between; font-size: 10px; color: color-mix(in oklch, white 55%, transparent); letter-spacing: 0.05em; }
+
+    /* BENTO RESSOURCES */
+    .bento { padding-block: clamp(72px, 8vw, 120px); }
+    .bento-head { max-width: 640px; margin-bottom: 40px; }
+    .bento-head h2 { font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .bento-head p { color: var(--text-secondary); font-size: 16px; }
+    .bento-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 900px) { .bento-grid { grid-template-columns: 1.3fr 0.7fr; } }
+    .bento-tile {
+      border-radius: 24px;
+      padding: 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 260px;
+      transition: transform 200ms;
+    }
+    .bento-tile:hover { transform: translateY(-2px); }
+    .bento-tile.challenge { background: var(--yellow-400); color: var(--navy-900); }
+    .bento-tile.blog { background: var(--navy-900); color: white; }
+    .bento-tile .tkicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+    .bento-tile .tkicker::before { content: ""; display: inline-block; width: 24px; height: 1.5px; background: currentColor; opacity: 0.7; }
+    .bento-tile h3 { font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.02em; margin: 16px 0 12px; }
+    .bento-tile p { font-size: 15px; opacity: 0.88; max-width: 42ch; margin-bottom: 20px; }
+    .bento-cta { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; padding: 11px 20px; border-radius: 8px; background: var(--navy-900); color: var(--yellow-400); align-self: flex-start; }
+    .bento-tile.blog .bento-cta { background: var(--yellow-400); color: var(--navy-900); }
+
+    /* =======================================================
+       SECTION "CE QU'ON CONSTRUIT" — mockups animés scroll-driven
+       ======================================================= */
+    .build { padding-block: clamp(88px, 9vw, 140px); background: var(--navy-900); color: white; position: relative; overflow: hidden; }
+    .build::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 10%, black 50%, transparent 100%);
+      pointer-events: none;
+    }
+    .build-head { position: relative; max-width: 760px; margin: 0 auto 72px; text-align: center; }
+    .build-head .kicker { justify-content: center; color: color-mix(in oklch, white 75%, transparent); }
+    .build-head .kicker::before { background: var(--yellow-400); }
+    .build-head h2 { font-family: var(--font-display); font-size: clamp(30px, 3.6vw, 52px); font-weight: 600; line-height: 1.05; letter-spacing: -0.025em; margin: 14px 0 18px; color: white; }
+    .build-head h2 .hl { color: var(--yellow-400); }
+    .build-head p { font-size: clamp(15px, 1.2vw, 17px); color: color-mix(in oklch, white 72%, transparent); max-width: 60ch; margin-inline: auto; line-height: 1.55; }
+
+    .build-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: clamp(60px, 8vw, 120px); }
+    @media (min-width: 1000px) {
+      .build-grid { gap: clamp(80px, 10vw, 160px); }
+    }
+
+    .build-case { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+    @media (min-width: 900px) {
+      .build-case { grid-template-columns: 1fr 1.2fr; gap: 56px; }
+      .build-case.flip { grid-template-columns: 1.2fr 1fr; }
+      .build-case.flip .case-text { order: 2; }
+      .build-case.flip .case-mock { order: 1; }
+    }
+
+    .case-text .case-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; background: color-mix(in oklch, white 10%, transparent); border: 1px solid color-mix(in oklch, white 18%, transparent); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in oklch, white 80%, transparent); border-radius: 999px; margin-bottom: 18px; }
+    .case-text .case-tag .num { color: var(--yellow-400); font-family: var(--font-display); }
+    .case-text h3 { font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; color: white; }
+    .case-text p { color: color-mix(in oklch, white 72%, transparent); font-size: 16px; line-height: 1.6; max-width: 46ch; margin-bottom: 20px; }
+    .case-text .stack-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .case-text .stack-chips span { font-size: 11px; font-weight: 500; padding: 4px 9px; background: color-mix(in oklch, white 8%, transparent); border: 1px solid color-mix(in oklch, white 14%, transparent); border-radius: 5px; color: color-mix(in oklch, white 85%, transparent); font-family: "JetBrains Mono", "SF Mono", monospace; letter-spacing: -0.01em; }
+
+    /* MOCKUP SHELL */
+    .case-mock {
+      position: relative;
+      background: var(--navy-700);
+      border: 1px solid color-mix(in oklch, white 12%, transparent);
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 16px;
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(255,255,255,0.03) inset;
+    }
+    .case-mock .mock-bar { display: flex; align-items: center; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid color-mix(in oklch, white 10%, transparent); margin-bottom: 14px; }
+    .case-mock .mock-bar .dots { display: inline-flex; gap: 5px; }
+    .case-mock .mock-bar .dots span { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklch, white 15%, transparent); }
+    .case-mock .mock-bar .url { flex: 1; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: color-mix(in oklch, white 55%, transparent); padding: 3px 8px; background: color-mix(in oklch, white 5%, transparent); border-radius: 4px; }
+
+    /* M1 · Pilotage : KPIs + Gantt */
+    .m1-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .m1-kpi { background: color-mix(in oklch, white 4%, transparent); border: 1px solid color-mix(in oklch, white 8%, transparent); border-radius: 8px; padding: 10px 12px; }
+    .m1-kpi .k-lbl { font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in oklch, white 50%, transparent); margin-bottom: 4px; }
+    .m1-kpi .k-val { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: white; }
+    .m1-kpi .k-val.highlight { color: var(--yellow-400); }
+    .m1-gantt { display: grid; gap: 6px; }
+    .m1-row { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 10px; font-size: 10px; }
+    .m1-row .lbl { color: color-mix(in oklch, white 70%, transparent); font-weight: 500; }
+    .m1-track { position: relative; height: 14px; background: color-mix(in oklch, white 5%, transparent); border-radius: 3px; overflow: hidden; }
+    .m1-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 2px; transform: scaleX(0); transform-origin: left center; transition: transform 900ms cubic-bezier(0.2, 0, 0, 1); }
+    .m1-row.r1 .m1-bar { left: 4%; width: 64%; background: var(--yellow-400); }
+    .m1-row.r2 .m1-bar { left: 22%; width: 48%; background: #378ADD; transition-delay: 120ms; }
+    .m1-row.r3 .m1-bar { left: 14%; width: 72%; background: #1D9E75; transition-delay: 240ms; }
+    .m1-row.r4 .m1-bar { left: 36%; width: 42%; background: #C4603A; transition-delay: 360ms; }
+    .case-mock.in-view .m1-bar { transform: scaleX(1); }
+    .case-mock .m1-kpi .k-val { opacity: 0; transform: translateY(6px); transition: opacity 600ms var(--ease-out, ease), transform 600ms var(--ease-out, ease); }
+    .case-mock.in-view .m1-kpi .k-val { opacity: 1; transform: none; }
+    .case-mock .m1-kpi:nth-child(2) .k-val { transition-delay: 80ms; }
+    .case-mock .m1-kpi:nth-child(3) .k-val { transition-delay: 160ms; }
+    .case-mock .m1-kpi:nth-child(4) .k-val { transition-delay: 240ms; }
+
+    /* M2 · Workflow devis : 4 étapes en cascade */
+    .m2-flow { display: grid; grid-template-columns: 1fr 16px 1fr 16px 1fr 16px 1fr; gap: 6px; align-items: center; padding: 8px 0; }
+    .m2-step { background: color-mix(in oklch, white 5%, transparent); border: 1px solid color-mix(in oklch, white 10%, transparent); border-radius: 8px; padding: 10px 6px; text-align: center; min-width: 0; opacity: 0; transform: translateY(12px); transition: opacity 500ms ease-out, transform 500ms ease-out; }
+    .case-mock.in-view .m2-step { opacity: 1; transform: none; }
+    .case-mock.in-view .m2-step:nth-child(1) { transition-delay: 0ms; }
+    .case-mock.in-view .m2-step:nth-child(3) { transition-delay: 180ms; }
+    .case-mock.in-view .m2-step:nth-child(5) { transition-delay: 360ms; }
+    .case-mock.in-view .m2-step:nth-child(7) { transition-delay: 540ms; }
+    .m2-step .icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; margin-bottom: 6px; }
+    .m2-step .icon.airtable { background: #fbbf24; color: var(--navy-900); }
+    .m2-step .icon.ai { background: #10a37f; color: white; }
+    .m2-step .icon.n8n { background: #ea4b71; color: white; }
+    .m2-step .icon.pdf { background: #dc2626; color: white; }
+    .m2-step .lbl { font-size: 10px; font-weight: 600; color: white; letter-spacing: 0.02em; }
+    .m2-step .sub { font-size: 9px; color: color-mix(in oklch, white 60%, transparent); margin-top: 2px; }
+    .m2-arrow { color: color-mix(in oklch, white 30%, transparent); opacity: 0; transition: opacity 400ms ease-out; }
+    .case-mock.in-view .m2-arrow { opacity: 1; }
+    .case-mock.in-view .m2-arrow:nth-child(2) { transition-delay: 140ms; }
+    .case-mock.in-view .m2-arrow:nth-child(4) { transition-delay: 320ms; }
+    .case-mock.in-view .m2-arrow:nth-child(6) { transition-delay: 500ms; }
+    .m2-result { margin-top: 14px; padding: 10px 14px; background: color-mix(in oklch, var(--yellow-400) 14%, transparent); border: 1px solid color-mix(in oklch, var(--yellow-400) 30%, transparent); border-radius: 8px; font-size: 11px; color: var(--yellow-400); display: flex; align-items: center; justify-content: space-between; opacity: 0; transform: translateY(6px); transition: opacity 500ms ease-out 700ms, transform 500ms ease-out 700ms; }
+    .case-mock.in-view .m2-result { opacity: 1; transform: none; }
+    .m2-result b { font-family: var(--font-display); font-weight: 600; }
+
+    /* M3 · Portail client : 3 blocs qui apparaissent */
+    .m3-portal { display: grid; grid-template-columns: 80px 1fr; gap: 10px; min-height: 220px; }
+    .m3-side { background: color-mix(in oklch, white 4%, transparent); border-radius: 8px; padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+    .m3-side-row { padding: 5px 6px; font-size: 9px; color: color-mix(in oklch, white 65%, transparent); border-radius: 4px; }
+    .m3-side-row.active { background: color-mix(in oklch, var(--yellow-400) 14%, transparent); color: var(--yellow-400); font-weight: 500; }
+    .m3-side-row.first { font-family: var(--font-display); font-weight: 700; color: white; font-size: 10px; margin-bottom: 6px; padding: 4px 6px; }
+    .m3-content { display: grid; gap: 8px; }
+    .m3-card { background: color-mix(in oklch, white 5%, transparent); border: 1px solid color-mix(in oklch, white 10%, transparent); border-radius: 8px; padding: 10px 12px; opacity: 0; transform: translateY(10px); transition: opacity 500ms ease-out, transform 500ms ease-out; }
+    .case-mock.in-view .m3-card { opacity: 1; transform: none; }
+    .case-mock.in-view .m3-card:nth-child(2) { transition-delay: 160ms; }
+    .case-mock.in-view .m3-card:nth-child(3) { transition-delay: 320ms; }
+    .m3-card .c-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .m3-card .c-title { font-size: 10px; font-weight: 600; color: white; }
+    .m3-card .c-pill { font-size: 8.5px; font-weight: 600; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .m3-card .c-pill.ok { background: color-mix(in srgb, #1D9E75 18%, transparent); color: #2dc98b; }
+    .m3-card .c-pill.warn { background: color-mix(in srgb, #C4603A 18%, transparent); color: #e08a5a; }
+    .m3-card .c-desc { font-size: 10px; color: color-mix(in oklch, white 60%, transparent); }
+    .m3-timeline { display: flex; gap: 4px; margin-top: 8px; }
+    .m3-timeline span { height: 4px; flex: 1; background: color-mix(in oklch, white 12%, transparent); border-radius: 2px; }
+    .m3-timeline span.done { background: var(--yellow-400); }
+    .m3-timeline span.active { background: color-mix(in oklch, var(--yellow-400) 50%, var(--navy-700)); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .m1-bar, .m2-step, .m2-arrow, .m2-result, .m3-card, .m1-kpi .k-val {
+        opacity: 1 !important; transform: none !important; transition: none !important;
+      }
+    }
+
+    /* =======================================================
+       CTA FINAL — card massive jaune (inspiration screenshot)
+       ======================================================= */
+    .cta-massive { padding-block: clamp(56px, 6vw, 88px); background: var(--surface-100); }
+    .cta-card {
+      position: relative;
+      background: var(--yellow-400);
+      border-radius: 28px;
+      padding: clamp(56px, 7vw, 96px) clamp(32px, 5vw, 88px);
+      color: var(--navy-900);
+      overflow: hidden;
+      box-shadow: 0 20px 60px -20px rgba(252, 214, 44, 0.4);
+    }
+    .cta-card::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(26,35,53,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26,35,53,0.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 80% at 80% 20%, black 40%, transparent 100%);
+      pointer-events: none;
+    }
+    .cta-card .inner { position: relative; max-width: 720px; }
+    .cta-card .kicker { color: var(--navy-700); margin-bottom: 14px; }
+    .cta-card .kicker::before { background: var(--navy-900); }
+    .cta-card h2 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.6vw, 64px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.028em;
+      margin-bottom: 22px;
+      color: var(--navy-900);
+      max-width: 18ch;
+    }
+    .cta-card h2 .hl { color: var(--navy-700); }
+    .cta-card p { font-size: clamp(15px, 1.2vw, 18px); color: var(--navy-700); margin-bottom: 32px; max-width: 54ch; line-height: 1.5; }
+    .cta-card .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .cta-card .btn-flash {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--navy-900); color: white;
+      padding: 0 28px; height: 56px;
+      border-radius: 999px;
+      font-weight: 600; font-size: 16px;
+      transition: background 150ms, transform 150ms;
+      box-shadow: 0 10px 30px -10px rgba(26,35,53,0.5);
+    }
+    .cta-card .btn-flash:hover { background: color-mix(in oklch, var(--navy-900) 85%, white); transform: translateY(-1px); }
+    .cta-card .btn-flash svg { transition: transform 200ms; }
+    .cta-card .btn-flash:hover svg { transform: translateX(3px); }
+    .cta-card .btn-text {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 500; color: var(--navy-900);
+      padding: 8px 4px;
+      border-bottom: 2px solid var(--navy-900);
+      transition: opacity 150ms;
+    }
+    .cta-card .btn-text:hover { opacity: 0.7; }
+    .cta-card .trust-line { margin-top: 24px; display: inline-flex; flex-wrap: wrap; gap: 16px 24px; font-size: 13px; color: var(--navy-700); }
+    .cta-card .trust-line span { display: inline-flex; align-items: center; gap: 6px; }
+    .cta-card .trust-line svg { color: var(--navy-900); }
+
+    /* TÉMOIGNAGE */
+    .quote { padding-block: clamp(64px, 7vw, 96px); background: var(--surface-100); border-top: 1px solid var(--border); }
+    .quote-inner { max-width: 820px; margin: 0 auto; }
+    .quote blockquote { font-family: var(--font-display); font-size: clamp(22px, 2.8vw, 34px); font-weight: 500; line-height: 1.28; letter-spacing: -0.012em; margin: 14px 0 26px; }
+    .quote blockquote::before { content: "« "; color: var(--yellow-500); font-weight: 600; }
+    .quote blockquote::after { content: " »"; color: var(--yellow-500); font-weight: 600; }
+    .quote-attr { display: flex; align-items: center; gap: 14px; }
+    .quote-ava { width: 48px; height: 48px; border-radius: 50%; background: var(--navy-900); color: var(--yellow-400); display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 15px; }
+    .quote-meta .name { font-weight: 600; }
+    .quote-meta .role { font-size: 13px; color: var(--text-secondary); }
+
+    /* CTA final massive */
+    .cta-final { padding-block: clamp(80px, 9vw, 140px); background: var(--yellow-400); color: var(--navy-900); position: relative; overflow: hidden; }
+    .cta-final::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(26,35,53,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26,35,53,0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 60% 70% at 70% 50%, black 40%, transparent 100%);
+    }
+    .cta-final .inner { position: relative; max-width: 820px; }
+    .cta-final .kicker { color: var(--navy-700); }
+    .cta-final .kicker::before { background: var(--navy-900); }
+    .cta-final h2 { font-family: var(--font-display); font-size: clamp(32px, 4.2vw, 56px); font-weight: 600; line-height: 1.05; letter-spacing: -0.025em; margin: 14px 0 20px; max-width: 18ch; }
+    .cta-final p { font-size: 17px; margin-bottom: 32px; max-width: 52ch; color: var(--navy-700); }
+    .cta-final .btn-primary { background: var(--navy-900); color: var(--yellow-400); }
+    .cta-final .btn-primary:hover { background: var(--navy-700); }
+    .cta-final .btn-outline-white { color: var(--navy-900); border-color: color-mix(in oklch, var(--navy-900) 30%, transparent); }
+    .cta-final .btn-outline-white:hover { background: color-mix(in oklch, var(--navy-900) 10%, transparent); }
+
+    /* FOOTER */
+    footer { background: var(--navy-900); color: color-mix(in oklch, white 72%, transparent); padding: 56px 0 28px; font-size: 13px; }
+    .foot { display: grid; grid-template-columns: 1fr; gap: 28px; margin-bottom: 36px; }
+    @media (min-width: 760px) { .foot { grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 48px; } }
+    .foot h4 { font-family: var(--font-body); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: color-mix(in oklch, white 55%, transparent); margin-bottom: 12px; }
+    .foot ul { display: grid; gap: 8px; }
+    .foot a:hover { color: var(--yellow-400); }
+    .foot-brand p { margin-top: 12px; max-width: 30ch; }
+    .foot-bot { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 22px; border-top: 1px solid color-mix(in oklch, white 10%, transparent); color: color-mix(in oklch, white 50%, transparent); font-size: 12px; }
+    .foot-bot nav { display: inline-flex; gap: 18px; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO dark avec nav dedans et visual animé -->
+  <section class="hero">
+    <div class="container" style="position:relative; height:0">
+      <nav class="nav">
+        <div class="container nav-inner" style="padding: 0">
+          <a href="#" class="logo"><span class="logo-mark"></span>Impulsion</a>
+          <div class="nav-links">
+            <a href="#thesis">Méthode</a>
+            <a href="#offers">Formation</a>
+            <a href="#offers">Studio</a>
+            <a href="#case">Cas clients</a>
+            <a href="#">Journal</a>
+          </div>
+          <a href="#cta-final" class="btn btn-primary">Diagnostic gratuit · 30 min</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg>
+          Outil métier · Data · IA · Certifié Qualiopi
+        </div>
+        <h1>
+          Structurez votre boîte.
+          <span class="accent">Puis passez à l'ère de l'IA.</span>
+        </h1>
+        <p class="lead">On aide les patrons de PME à construire l'outil métier, le socle data et les assistants IA qu'ils n'ont pas les moyens de se faire faire ailleurs. Sur-mesure, calibré pour une équipe de 3 à 15 personnes.</p>
+        <div class="hero-actions">
+          <a href="#cta-final" class="btn btn-primary btn-lg">Diagnostic gratuit · 30 min</a>
+          <a href="#case" class="btn btn-outline-white btn-lg">Voir un cas concret</a>
+        </div>
+        <div class="hero-stats">
+          <div><span class="stat-val">350+</span><span class="stat-lbl">patrons et collaborateurs formés en 2025</span></div>
+          <div><span class="stat-val">40+</span><span class="stat-lbl">outils métier en production chez nos clients</span></div>
+          <div><span class="stat-val">0</span><span class="stat-lbl">abonnement SaaS mensuel chez Impulsion</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="nodes">
+          <svg class="lines" viewBox="0 0 400 400" fill="none">
+            <path d="M200,200 L80,90"/>
+            <path d="M200,200 L340,120"/>
+            <path d="M200,200 L320,310"/>
+            <path d="M200,200 L90,320"/>
+          </svg>
+          <div class="node center">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+          </div>
+          <div class="node n1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></div>
+          <div class="node n2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></div>
+          <div class="node n3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+          <div class="node n4"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE clients -->
+  <section class="marquee" aria-label="Ils nous font confiance">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="dot"></span><span>Atelier Khaï</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>CapiFrance</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>Enactus</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>Croix-Rouge</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>Le Carburateur</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>INCO</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>Cosens</span></div>
+      <!-- dup -->
+      <div class="marquee-item"><span class="dot"></span><span>Atelier Khaï</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>CapiFrance</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>Enactus</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>Croix-Rouge</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>Le Carburateur</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>INCO</span></div>
+      <div class="marquee-item"><span class="dot"></span><span>Cosens</span></div>
+    </div>
+  </section>
+
+  <!-- THÈSE + 4 cartes méthode colorées avec hover swap -->
+  <section id="thesis" class="thesis">
+    <div class="container">
+      <div class="thesis-head">
+        <p class="kicker">Notre conviction</p>
+        <h2>L'IA n'est pas magique.<br>C'est de <span class="hl">l'ingénierie</span>.</h2>
+        <p>La plupart des patrons qu'on rencontre ont entendu la même chose : « l'IA va tout changer pour vous ». Ils ouvrent ChatGPT, ils trouvent ça épatant, puis ils le branchent sur leurs Excel en vrac et rien ne tient.</p>
+        <p><strong>On structure avant d'automatiser.</strong> C'est notre méthode, déclinée en quatre étapes — quatre livrables qui tournent chez vous. Pas un rapport PowerPoint oublié dans un Drive.</p>
+      </div>
+      <div class="method-4">
+        <div class="method-card"><div class="mn">01</div><div class="mn-name">Cadrer</div><div class="mn-del">Cartographie de vos flux. Carte des gains à 90 jours. 3 à 5 jours.</div></div>
+        <div class="method-card"><div class="mn">02</div><div class="mn-name">Concevoir</div><div class="mn-del">Votre socle data — Notion ou Airtable, bien fait. 1 à 2 semaines.</div></div>
+        <div class="method-card"><div class="mn">03</div><div class="mn-name">Déployer</div><div class="mn-del">Automatisations qui tournent seules. Assistants IA branchés sur votre data. 1 à 3 semaines.</div></div>
+        <div class="method-card"><div class="mn">04</div><div class="mn-name">Ancrer</div><div class="mn-del">Formation de votre équipe + playbook partagé. 1 semaine.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       SECTION "CE QU'ON CONSTRUIT" — mockups animés scroll-driven
+       ====================================================== -->
+  <section id="build" class="build" aria-labelledby="build-title">
+    <div class="container">
+      <header class="build-head">
+        <p class="kicker">Ce qu'on construit</p>
+        <h2 id="build-title">Des outils métier qui <span class="hl">ressemblent à votre métier</span>.</h2>
+        <p>Pas de SaaS générique à configurer pendant 6 mois. Pas de Zapier en usine à gaz. Des outils pensés et construits pour votre réalité. Voici trois types de systèmes qu'on met en production chez nos clients.</p>
+      </header>
+
+      <div class="build-grid">
+
+        <!-- M1 · Pilotage d'activité -->
+        <article class="build-case">
+          <div class="case-text">
+            <span class="case-tag"><span class="num">01</span> Pilotage d'activité</span>
+            <h3>Un dashboard à vous,<br>qui dit ce qui compte.</h3>
+            <p>Vos chiffres consolidés en temps réel, à la place des 4 Excel que personne ne synchronise. KPIs, planning, alertes, retards — votre équipe voit la même chose que vous.</p>
+            <div class="stack-chips">
+              <span>Airtable</span><span>Notion</span><span>Next.js</span><span>OpenAI</span>
+            </div>
+          </div>
+          <div class="case-mock" data-mock="m1">
+            <div class="mock-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url">pilotage.votre-entreprise.fr</div>
+            </div>
+            <div class="m1-kpis">
+              <div class="m1-kpi"><div class="k-lbl">CA YTD</div><div class="k-val">1,2 M€</div></div>
+              <div class="m1-kpi"><div class="k-lbl">Projets actifs</div><div class="k-val highlight">18</div></div>
+              <div class="m1-kpi"><div class="k-lbl">Équipe</div><div class="k-val">12</div></div>
+              <div class="m1-kpi"><div class="k-lbl">Alertes</div><div class="k-val">3</div></div>
+            </div>
+            <div class="m1-gantt">
+              <div class="m1-row r1"><div class="lbl">Projet A</div><div class="m1-track"><div class="m1-bar"></div></div></div>
+              <div class="m1-row r2"><div class="lbl">Projet B</div><div class="m1-track"><div class="m1-bar"></div></div></div>
+              <div class="m1-row r3"><div class="lbl">Projet C</div><div class="m1-track"><div class="m1-bar"></div></div></div>
+              <div class="m1-row r4"><div class="lbl">Projet D</div><div class="m1-track"><div class="m1-bar"></div></div></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- M2 · Workflow devis-facture -->
+        <article class="build-case flip">
+          <div class="case-text">
+            <span class="case-tag"><span class="num">02</span> Workflow Devis · Facture</span>
+            <h3>Vos devis se rédigent<br>pendant que vous dormez.</h3>
+            <p>L'équipe remplit une fiche client dans Airtable. L'IA rédige la première version. n8n génère le PDF, l'envoie, et surveille la relance. Vous validez. C'est tout.</p>
+            <div class="stack-chips">
+              <span>Airtable</span><span>ChatGPT</span><span>n8n</span><span>Make</span>
+            </div>
+          </div>
+          <div class="case-mock" data-mock="m2">
+            <div class="mock-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url">flow.n8n.cloud · Devis auto</div>
+            </div>
+            <div class="m2-flow">
+              <div class="m2-step">
+                <div class="icon airtable"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="4"/><rect x="3" y="13" width="8" height="6"/><rect x="13" y="13" width="8" height="6"/></svg></div>
+                <div class="lbl">Fiche client</div>
+                <div class="sub">Airtable</div>
+              </div>
+              <div class="m2-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+              <div class="m2-step">
+                <div class="icon ai"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"/></svg></div>
+                <div class="lbl">Rédaction IA</div>
+                <div class="sub">ChatGPT</div>
+              </div>
+              <div class="m2-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+              <div class="m2-step">
+                <div class="icon n8n"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v2a2 2 0 002 2h8a2 2 0 002-2V8M12 12v4"/></svg></div>
+                <div class="lbl">Workflow</div>
+                <div class="sub">n8n</div>
+              </div>
+              <div class="m2-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+              <div class="m2-step">
+                <div class="icon pdf"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+                <div class="lbl">PDF envoyé</div>
+                <div class="sub">Auto</div>
+              </div>
+            </div>
+            <div class="m2-result">
+              <span>Devis rédigé, envoyé, relancé</span>
+              <b>3h → 12 min</b>
+            </div>
+          </div>
+        </article>
+
+        <!-- M3 · Portail client tokenisé -->
+        <article class="build-case">
+          <div class="case-text">
+            <span class="case-tag"><span class="num">03</span> Portail client tokenisé</span>
+            <h3>Vos clients se servent<br>seuls, 24h/24.</h3>
+            <p>Un accès lecture seule pour chaque client, protégé par un lien. Ils voient l'avancement, les documents, les paiements — en direct. Plus d'appels « où en est mon dossier ». Vous récupérez vos soirées.</p>
+            <div class="stack-chips">
+              <span>Next.js</span><span>Airtable</span><span>Token base64url</span>
+            </div>
+          </div>
+          <div class="case-mock" data-mock="m3">
+            <div class="mock-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url">portail.votre-entreprise.fr/client/••••</div>
+            </div>
+            <div class="m3-portal">
+              <aside class="m3-side">
+                <div class="m3-side-row first">Mon projet</div>
+                <div class="m3-side-row active">Avancement</div>
+                <div class="m3-side-row">Documents</div>
+                <div class="m3-side-row">Paiements</div>
+                <div class="m3-side-row">Contact</div>
+              </aside>
+              <div class="m3-content">
+                <div class="m3-card">
+                  <div class="c-head"><div class="c-title">Phase 2 · Conception</div><div class="c-pill ok">En cours</div></div>
+                  <div class="c-desc">Validation des plans prévue semaine 17</div>
+                  <div class="m3-timeline"><span class="done"></span><span class="active"></span><span></span><span></span></div>
+                </div>
+                <div class="m3-card">
+                  <div class="c-head"><div class="c-title">Documents récents</div><div class="c-pill warn">3 nouveaux</div></div>
+                  <div class="c-desc">Devis · Plans · Rapport de chantier</div>
+                </div>
+                <div class="m3-card">
+                  <div class="c-head"><div class="c-title">Paiement à venir</div><div class="c-pill ok">27 avril</div></div>
+                  <div class="c-desc">Acompte phase 2 · 8 400 €</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFRES 2 grandes cartes contrastées -->
+  <section id="offers" class="offers">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Nos offres</p>
+        <h2>Deux façons d'y arriver.</h2>
+        <p>Montez votre équipe en compétences sur vos cas réels avec une formation certifiée Qualiopi, ou confiez-nous la livraison complète de votre outil métier. On commence toujours par 30 minutes gratuites — on préfère refuser les projets qui ne sont pas pour nous.</p>
+      </div>
+      <div class="offer-2">
+        <article class="offer-big formation">
+          <span class="k"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/></svg> Pour faire monter votre équipe</span>
+          <h3>Formation</h3>
+          <p>Vous et votre équipe apprenez l'IA et le no-code sur vos vrais cas de la semaine. Pas un cours abstrait — un atelier branché sur vos outils à vous.</p>
+          <ul class="offer-specs-2">
+            <li>1 à 3 jours · sur site ou en visio</li>
+            <li>3 à 15 personnes par session</li>
+            <li>Certifié Qualiopi · finançable OPCO</li>
+            <li>À partir de 1 500 € HT</li>
+          </ul>
+          <div class="foot-row">
+            <span style="font-weight:600">Découvrir les programmes</span>
+            <div class="arrow-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17L17 7"/></svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="offer-big studio">
+          <span class="k"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6M4.22 4.22l4.24 4.24m7.08 7.08l4.24 4.24M1 12h6m10 0h6M4.22 19.78l4.24-4.24m7.08-7.08l4.24-4.24"/></svg> Pour construire votre outil métier</span>
+          <h3>Studio</h3>
+          <p>On cartographie vos flux, on structure votre data dans Notion ou Airtable, on automatise les doublons avec n8n, on branche l'IA où elle sert. À la fin vous avez un système qui tourne — et vous en gardez la clé.</p>
+          <ul class="offer-specs-2">
+            <li>2 à 6 semaines par sprint</li>
+            <li>Outil en production + formation de votre équipe</li>
+            <li>Notion · Airtable · n8n · ChatGPT · Next.js si besoin</li>
+            <li>À partir de 3 000 € HT</li>
+          </ul>
+          <div class="foot-row">
+            <span style="font-weight:600">Découvrir l'accompagnement</span>
+            <div class="arrow-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17L17 7"/></svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAS CLIENT SHOWCASE -->
+  <section id="case" class="case-showcase">
+    <div class="container case-grid">
+      <div class="case-meta">
+        <span class="tag">Cas flagship</span>
+        <h2>Atelier Khaï — d'un Excel à 14 onglets à un vrai outil métier.</h2>
+        <p>Cabinet de maîtrise d'œuvre, 5 personnes, 10 chantiers simultanés. Socle data Airtable, application Next.js, portails tokenisés pour clients et artisans. Livré en 6 sprints, propriété 100 % chez eux.</p>
+        <div class="case-kpis">
+          <div class="line"><b>14 → 1</b><span>onglets Excel migrés vers un outil web unifié</span></div>
+          <div class="line"><b>3 → 1</b><span>semaines d'onboarding d'un nouveau collaborateur</span></div>
+          <div class="line"><b>0 appel</b><span>client « où en est mon chantier » en 6 mois</span></div>
+        </div>
+      </div>
+      <div class="case-visual">
+        <div class="label">Planning chantiers · Extrait anonymisé</div>
+        <div class="title">10 chantiers — semaine 17</div>
+        <div class="dash-bars">
+          <div class="dash-bar b1"></div>
+          <div class="dash-bar b2"></div>
+          <div class="dash-bar b3"></div>
+          <div class="dash-bar b4"></div>
+          <div class="dash-bar b5"></div>
+        </div>
+        <div class="dash-legend"><span>S14</span><span>S15</span><span>S16</span><span>S17</span><span>S18</span><span>S19</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO RESSOURCES -->
+  <section class="bento">
+    <div class="container">
+      <div class="bento-head">
+        <p class="kicker">Ressources gratuites</p>
+        <h2>Commencez à apprendre dès maintenant.</h2>
+        <p>Pas besoin d'un diagnostic pour démarrer. Le challenge et le journal vous donnent déjà de quoi bouger cette semaine.</p>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-tile challenge">
+          <span class="tkicker">Gratuit · Email · 5 jours</span>
+          <div>
+            <h3>Challenge IA 5 jours</h3>
+            <p>Un exercice par jour, 30 minutes, pour passer de « je teste ChatGPT de temps en temps » à « je l'utilise chaque semaine avec méthode ». Pas un cours. Des exercices sur votre quotidien.</p>
+          </div>
+          <a href="#" class="bento-cta">Rejoindre · gratuit →</a>
+        </div>
+        <div class="bento-tile blog">
+          <span class="tkicker">Articles · Tutos · Cas réels</span>
+          <div>
+            <h3>Le Journal Impulsion</h3>
+            <p>Tutoriels concrets, études de cas TPE, guides no-code. Pas de théorie — que du pratique. On publie ce qu'on a vraiment construit ou testé.</p>
+          </div>
+          <a href="#" class="bento-cta">Lire le journal →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGE -->
+  <section class="quote">
+    <div class="container quote-inner">
+      <p class="kicker">Témoignage</p>
+      <blockquote>On avait 14 onglets Excel et un nouveau collaborateur mettait 3 semaines à comprendre notre organisation. Aujourd'hui on a un vrai outil métier, et le nouveau est opérationnel en une semaine.</blockquote>
+      <div class="quote-attr">
+        <div class="quote-ava">AK</div>
+        <div class="quote-meta"><div class="name">Fondateur·trice — Atelier Khaï</div><div class="role">Cabinet de maîtrise d'œuvre · 5 personnes</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final · card massive jaune -->
+  <section id="cta-final" class="cta-massive" aria-labelledby="cta-massive-title">
+    <div class="container">
+      <div class="cta-card">
+        <div class="inner">
+          <p class="kicker">Diagnostic offert</p>
+          <h2 id="cta-massive-title">Prêt à structurer votre <span class="hl">moteur opérationnel</span> ?</h2>
+          <p>30 minutes en visio pour regarder vos outils, identifier 2 à 3 tâches à automatiser en priorité, et chiffrer les heures que votre équipe pourrait récupérer chaque semaine. Gratuit. Sans engagement. On vous dit aussi si on n'est pas adaptés.</p>
+          <div class="actions">
+            <a href="#" class="btn-flash">
+              Réserver mon diagnostic gratuit
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="mailto:arthur@impulsion.studio" class="btn-text">Nous écrire directement</a>
+          </div>
+          <div class="trust-line">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>30 min en visio</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Aucun engagement</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Vos données restent chez vous</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div class="foot-brand"><a href="#" class="logo"><span class="logo-mark"></span>Impulsion</a><p>Studio d'innovation opérationnelle pour patrons de PME en croissance. On structure avant d'automatiser. Certifié Qualiopi.</p></div>
+        <div><h4>Offres</h4><ul><li><a href="#">Diagnostic</a></li><li><a href="#">Formation</a></li><li><a href="#">Studio</a></li><li><a href="#">Challenge</a></li></ul></div>
+        <div><h4>Ressources</h4><ul><li><a href="#">Journal</a></li><li><a href="#">Cas clients</a></li><li><a href="#">Méthode</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="mailto:arthur@impulsion.studio">arthur@impulsion.studio</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      </div>
+      <div class="foot-bot">
+        <div>© 2026 Impulsion · ADFIXIO</div>
+        <nav><a href="#">Mentions légales</a><a href="#">Confidentialité</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Déclenche les animations des mockups quand ils entrent dans le viewport
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.case-mock').forEach(el => el.classList.add('in-view'));
+        return;
+      }
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        document.querySelectorAll('.case-mock').forEach(el => el.classList.add('in-view'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25, rootMargin: '0px 0px -80px 0px' });
+      document.querySelectorAll('.case-mock').forEach(el => observer.observe(el));
+    })();
+  </script>
+
+</body>
+</html>

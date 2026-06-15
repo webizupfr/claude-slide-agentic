@@ -1,0 +1,64 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "meta": {
+    "brand": "Impulsion",
+    "version": "1.0.0",
+    "pairing": "General Sans (display) + Inter (body) + JetBrains Mono (code)"
+  },
+  "fontFamilies": {
+    "display": {
+      "name": "General Sans",
+      "source": "Fontshare",
+      "url": "https://www.fontshare.com/fonts/general-sans",
+      "license": "Free, commercial use allowed",
+      "import": "https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap",
+      "stack": "\"General Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "weights": [400, 500, 600, 700]
+    },
+    "body": {
+      "name": "Inter",
+      "source": "Google Fonts",
+      "url": "https://fonts.google.com/specimen/Inter",
+      "license": "SIL Open Font License",
+      "import": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap",
+      "stack": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "weights": [400, 500, 600]
+    },
+    "mono": {
+      "name": "JetBrains Mono",
+      "source": "Google Fonts",
+      "url": "https://fonts.google.com/specimen/JetBrains+Mono",
+      "license": "SIL Open Font License",
+      "import": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap",
+      "stack": "\"JetBrains Mono\", ui-monospace, Menlo, monospace",
+      "weights": [400, 500],
+      "usage": "punctual — tech stack labels, code snippets, URLs in mockups"
+    }
+  },
+  "scale": {
+    "display":  { "font": "display", "size": "clamp(40px, 6.2vw, 88px)", "weight": 600, "lineHeight": 1.02, "tracking": "-0.025em", "usage": "hero H1 on landing pages" },
+    "h1":       { "font": "display", "size": "clamp(32px, 4.5vw, 56px)", "weight": 600, "lineHeight": 1.08, "tracking": "-0.02em", "usage": "page H1" },
+    "h2":       { "font": "display", "size": "clamp(28px, 3.4vw, 44px)", "weight": 600, "lineHeight": 1.1, "tracking": "-0.015em", "usage": "section H2" },
+    "h3":       { "font": "display", "size": "clamp(20px, 2vw, 26px)",   "weight": 600, "lineHeight": 1.15, "tracking": "-0.01em", "usage": "sub-section, card title" },
+    "leadLarge":{ "font": "body",    "size": "19px", "weight": 400, "lineHeight": 1.5, "tracking": "0", "usage": "hero subtitle, section intro" },
+    "body":     { "font": "body",    "size": "16px", "weight": 400, "lineHeight": 1.6, "tracking": "0", "usage": "body text, paragraphs" },
+    "small":    { "font": "body",    "size": "14px", "weight": 400, "lineHeight": 1.5, "tracking": "0", "usage": "secondary info, meta" },
+    "micro":    { "font": "body",    "size": "12px", "weight": 500, "lineHeight": 1.4, "tracking": "0.08em", "transform": "uppercase", "usage": "kicker, label, caption" },
+    "keyFigure":{ "font": "display", "size": "48-88px", "weight": 700, "lineHeight": 1, "tracking": "-0.025em", "usage": "strong figure highlight — max 1-2 per page" },
+    "mono":     { "font": "mono",    "size": "13px", "weight": 400, "lineHeight": 1.5, "tracking": "-0.01em", "usage": "stack technique, URLs, code snippets" }
+  },
+  "rules": {
+    "lineLengthBody": "65-75ch",
+    "lineLengthHeading": "up to 45ch",
+    "uppercaseLimit": "≤ 20 characters, only on kickers with 0.08em tracking",
+    "fontExtraboldBanned": "Never use font-weight 800 except for max 1-2 key figures per page. Default heading weight is 600.",
+    "italicsRare": "Reserved for citations. Never decorative."
+  },
+  "antiPatterns": [
+    "Using Outfit (legacy, replaced by General Sans)",
+    "font-extrabold (800) in regular usage — banned",
+    "Uppercase on body paragraphs",
+    "Italic for decoration",
+    "Multiple display typefaces on same page (stick to General Sans + Inter pairing)"
+  ]
+}

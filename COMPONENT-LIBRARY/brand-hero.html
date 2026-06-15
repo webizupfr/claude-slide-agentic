@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composant — brand-hero</title>
+  <!--
+    ═══════════════════════════════════════════════════════════
+    META
+    ═══════════════════════════════════════════════════════════
+    Nom : brand-hero
+    Description : Slide d'ouverture corporate Impulsion avec kicker filet jaune,
+                  H1 display, lead, CTA primary + secondary, stats strip 3 cols
+                  sur fond navy 900 + grille de points masquée radial.
+    Usage typique : slide 1 d'une présentation Impulsion
+    Props éditables : .kicker (texte), h1 (avec .accent), .lead, stats data
+    Compatible avec : agenda (slide 2), big-stat, value-prop
+    ═══════════════════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="./_base.css">
+  <style>
+    body { background: var(--navy-900); }
+    .slide-brand-hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--navy-900);
+      color: var(--text-on-navy);
+      padding: clamp(80px, 9vw, 140px) var(--gutter-x);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .slide-brand-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 70% 80% at 30% 30%, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 30%, black 40%, transparent 100%);
+      pointer-events: none;
+    }
+    .brand-hero-inner {
+      position: relative;
+      max-width: var(--mw-content);
+      width: 100%;
+    }
+    .brand-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 6.2vw, 88px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin: 24px 0 24px;
+      max-width: 18ch;
+      color: var(--text-on-navy);
+    }
+    .brand-hero h1 .accent {
+      color: var(--yellow-400);
+      display: block;
+    }
+    .brand-hero .lead {
+      font-family: var(--font-body);
+      font-size: clamp(17px, 1.4vw, 19px);
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 58ch;
+      margin: 0 0 40px;
+    }
+    .brand-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 64px;
+    }
+    .brand-hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 720px;
+    }
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--yellow-400);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .stat-lbl {
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    @media (max-width: 768px) {
+      .brand-hero-stats { grid-template-columns: 1fr; gap: 20px; }
+      .brand-hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══ DEMO ═══ -->
+  <section class="slide-brand-hero">
+    <div class="brand-hero-inner brand-hero">
+      <span class="kicker on-dark animate-item">Studio d'innovation opérationnelle</span>
+      <h1 class="animate-item">
+        Structurez votre boîte.
+        <span class="accent">Puis passez à l'ère de l'IA.</span>
+      </h1>
+      <p class="lead animate-item">
+        On accompagne les patrons de PME de 3 à 15 personnes à structurer leur exécution
+        avant d'automatiser. Outil métier. Data. IA.
+      </p>
+      <div class="brand-hero-actions animate-item">
+        <button class="btn btn-primary btn-lg">Diagnostic gratuit · 30 min</button>
+        <button class="btn btn-outline on-dark btn-lg">Voir la méthode</button>
+      </div>
+      <div class="brand-hero-stats animate-item">
+        <div><span class="stat-val">3h → 20min</span><span class="stat-lbl">Devis automatisés (Atelier Khaï)</span></div>
+        <div><span class="stat-val">14 → 1</span><span class="stat-lbl">Onglets Excel consolidés</span></div>
+        <div><span class="stat-val">2-6 sem</span><span class="stat-lbl">Pour livrer un outil métier</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SNIPPET — à copier-coller dans une slide
+       ═══════════════════════════════════════════════════════════
+  <section class="slide slide-brand-hero">
+    <div class="brand-hero-inner brand-hero">
+      <span class="kicker on-dark animate-item">[KICKER]</span>
+      <h1 class="animate-item">[TITRE]<span class="accent">[ACCENT JAUNE]</span></h1>
+      <p class="lead animate-item">[LEAD]</p>
+      <div class="brand-hero-actions animate-item">
+        <button class="btn btn-primary btn-lg">Diagnostic gratuit · 30 min</button>
+        <button class="btn btn-outline on-dark btn-lg">[CTA SECONDAIRE]</button>
+      </div>
+      <div class="brand-hero-stats animate-item">
+        <div><span class="stat-val">[STAT 1]</span><span class="stat-lbl">[LABEL 1]</span></div>
+        <div><span class="stat-val">[STAT 2]</span><span class="stat-lbl">[LABEL 2]</span></div>
+        <div><span class="stat-val">[STAT 3]</span><span class="stat-lbl">[LABEL 3]</span></div>
+      </div>
+    </div>
+  </section>
+  ═══════════════════════════════════════════════════════════ -->
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-item').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

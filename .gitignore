@@ -1,0 +1,28 @@
+# Dépendances
+node_modules/
+.claude/skills/**/node_modules/
+.pnpm-store/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sorties générées lourdes (on garde le deck.json source, pas les binaires)
+PROJECTS/**/*.pptx
+PROJECTS/**/_capture/
+PROJECTS/_smoke/
+
+# Caches Playwright
+**/.cache/
+ms-playwright/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composant — radar-chart</title>
+  <!--
+    ═══════════════════════════════════════════════════════════
+    META
+    ═══════════════════════════════════════════════════════════
+    Nom : radar-chart
+    Description : Graphique radar SVG natif 5-6 axes. Polygone yellow-400
+                  fill opacity 0.15 + stroke 2px. Axes navy-200. Animation :
+                  polygone se trace en 800ms via stroke-dasharray. Légende
+                  à droite avec 2 séries comparées (ex: avant / après).
+    Usage typique : slide « diagnostic », « positionnement », « avant / après »
+    Props éditables : data-radar-axes (JSON liste de labels),
+                      data-radar-series (JSON liste de {name, color, values[]})
+    Compatible avec : big-stat (avant), value-prop (après)
+    ═══════════════════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="./_base.css">
+  <style>
+    .slide-radar {
+      min-height: 100vh;
+      background: var(--surface-50);
+      padding: var(--section-md) var(--gutter-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .radar-inner {
+      max-width: var(--mw-content);
+      width: 100%;
+      margin-inline: auto;
+    }
+    .radar-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: center;
+    }
+    .radar-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.4vw, 44px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin-top: 16px;
+    }
+    .radar-header p {
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      max-width: 42ch;
+    }
+    .radar-legend {
+      margin-top: 32px;
+      display: grid;
+      gap: 16px;
+    }
+    .radar-legend-item {
+      display: grid;
+      grid-template-columns: 16px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      font-family: var(--font-body);
+      font-size: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .radar-legend-item:last-child { border-bottom: none; }
+    .legend-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+    }
+    .legend-name { color: var(--text-primary); font-weight: 500; }
+    .legend-score {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .radar-svg-wrap {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      max-width: 480px;
+      margin-inline: auto;
+    }
+    .radar-svg { width: 100%; height: 100%; overflow: visible; }
+    .radar-axis-line { stroke: var(--navy-200); stroke-width: 1; }
+    .radar-grid-ring {
+      fill: none;
+      stroke: var(--navy-200);
+      stroke-width: 1;
+      stroke-dasharray: 2 4;
+    }
+    .radar-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      fill: var(--text-secondary);
+    }
+    .radar-polygon {
+      fill-opacity: 0.15;
+      stroke-width: 2;
+      stroke-linejoin: round;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      transition: stroke-dashoffset 1200ms var(--ease-out);
+    }
+    .visible .radar-polygon { stroke-dashoffset: 0; }
+    .radar-polygon.before { fill: var(--navy-500); stroke: var(--navy-500); }
+    .radar-polygon.after { fill: var(--yellow-400); stroke: var(--yellow-600); transition-delay: 400ms; }
+    .radar-point {
+      fill: var(--surface-50);
+      stroke-width: 2;
+      opacity: 0;
+      transition: opacity 300ms var(--ease-out);
+    }
+    .visible .radar-point.before { opacity: 1; transition-delay: 800ms; stroke: var(--navy-500); }
+    .visible .radar-point.after { opacity: 1; transition-delay: 1200ms; stroke: var(--yellow-600); }
+    @media (max-width: 900px) {
+      .radar-grid { grid-template-columns: 1fr; }
+      .radar-svg-wrap { order: 2; max-width: 360px; }
+      .radar-header { order: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══ DEMO ═══ -->
+  <section class="slide-radar">
+    <div class="radar-inner">
+      <div class="radar-grid">
+        <div class="radar-header animate-item">
+          <span class="kicker">Diagnostic 4 axes</span>
+          <h2>Avant Impulsion, après Impulsion.</h2>
+          <p>Le même atelier événementiel, mesuré sur quatre dimensions. Pas une projection : ce qu'on a livré chez Atelier Khaï en quatre semaines.</p>
+          <div class="radar-legend">
+            <div class="radar-legend-item">
+              <span class="legend-swatch" style="background: var(--navy-500);"></span>
+              <span class="legend-name">État initial</span>
+              <span class="legend-score">3,2 / 10</span>
+            </div>
+            <div class="radar-legend-item">
+              <span class="legend-swatch" style="background: var(--yellow-400);"></span>
+              <span class="legend-name">Après Studio 4 semaines</span>
+              <span class="legend-score">8,5 / 10</span>
+            </div>
+          </div>
+        </div>
+        <div class="radar-svg-wrap animate-item">
+          <svg class="radar-svg" viewBox="-220 -220 440 440" role="img" aria-label="Graphique radar 4 axes comparant l'état initial et l'état après Studio">
+            <!-- Background rings (4 levels) -->
+            <circle class="radar-grid-ring" r="40"/>
+            <circle class="radar-grid-ring" r="80"/>
+            <circle class="radar-grid-ring" r="120"/>
+            <circle class="radar-grid-ring" r="160"/>
+            <!-- Axes 4 directions: top, right, bottom, left -->
+            <line class="radar-axis-line" x1="0" y1="0" x2="0" y2="-160"/>
+            <line class="radar-axis-line" x1="0" y1="0" x2="160" y2="0"/>
+            <line class="radar-axis-line" x1="0" y1="0" x2="0" y2="160"/>
+            <line class="radar-axis-line" x1="0" y1="0" x2="-160" y2="0"/>
+            <!-- Labels -->
+            <text class="radar-label" x="0" y="-180" text-anchor="middle">Processus</text>
+            <text class="radar-label" x="180" y="4" text-anchor="start">Data</text>
+            <text class="radar-label" x="0" y="190" text-anchor="middle">Exécution</text>
+            <text class="radar-label" x="-180" y="4" text-anchor="end">Outils IA</text>
+
+            <!-- BEFORE polygon: P=50, D=30, E=55, O=35 -->
+            <polygon class="radar-polygon before" points="0,-50 30,0 0,55 -35,0"/>
+            <circle class="radar-point before" cx="0" cy="-50" r="4"/>
+            <circle class="radar-point before" cx="30" cy="0" r="4"/>
+            <circle class="radar-point before" cx="0" cy="55" r="4"/>
+            <circle class="radar-point before" cx="-35" cy="0" r="4"/>
+
+            <!-- AFTER polygon: P=135, D=120, E=145, O=125 -->
+            <polygon class="radar-polygon after" points="0,-135 120,0 0,145 -125,0"/>
+            <circle class="radar-point after" cx="0" cy="-135" r="4"/>
+            <circle class="radar-point after" cx="120" cy="0" r="4"/>
+            <circle class="radar-point after" cx="0" cy="145" r="4"/>
+            <circle class="radar-point after" cx="-125" cy="0" r="4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SNIPPET — à copier-coller dans une slide
+       ═══════════════════════════════════════════════════════════
+  <section class="slide slide-radar">
+    <div class="radar-inner">
+      <div class="radar-grid">
+        <div class="radar-header animate-item">
+          <span class="kicker">[KICKER]</span>
+          <h2>[TITRE]</h2>
+          <p>[LEAD]</p>
+          <div class="radar-legend">[2 LEGEND ITEMS]</div>
+        </div>
+        <div class="radar-svg-wrap animate-item">
+          <svg class="radar-svg" viewBox="-220 -220 440 440">
+            [rings, axes, labels]
+            <polygon class="radar-polygon before" points="[coords série 1]"/>
+            <polygon class="radar-polygon after" points="[coords série 2]"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+  ═══════════════════════════════════════════════════════════ -->
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.animate-item').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composant — timeline</title>
+  <!--
+    ═══════════════════════════════════════════════════════════
+    META
+    ═══════════════════════════════════════════════════════════
+    Nom : timeline
+    Description : Timeline horizontale (desktop) ou verticale (mobile). Axe
+                  central navy-200 1px. Points navy-900 12px par milestone,
+                  point actif yellow-400 16px. Labels : date mono 13px +
+                  titre H3 + body 14px. Animation : trait se trace en 1200ms.
+    Usage typique : slide « roadmap », « ce qu'on a livré », « plan 2-6 semaines »
+    Props éditables : .timeline-item (ajouter/retirer), data-active sur étape courante
+    Compatible avec : process-flow (avant), cta-massive (après)
+    ═══════════════════════════════════════════════════════════
+  -->
+  <link rel="stylesheet" href="./_base.css">
+  <style>
+    .slide-timeline {
+      min-height: 100vh;
+      background: var(--surface-50);
+      padding: var(--section-md) var(--gutter-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .timeline-inner {
+      max-width: var(--mw-content);
+      width: 100%;
+      margin-inline: auto;
+    }
+    .timeline-header {
+      max-width: 56ch;
+      margin-bottom: clamp(56px, 7vw, 96px);
+    }
+    .timeline-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.2vw, 56px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-top: 16px;
+    }
+    .timeline-header p {
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-top: 16px;
+    }
+    .timeline-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      padding-top: 64px;
+    }
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      top: 88px;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: var(--navy-200);
+    }
+    .timeline-track::after {
+      content: "";
+      position: absolute;
+      top: 88px;
+      left: 24px;
+      width: 0;
+      height: 2px;
+      background: var(--yellow-400);
+      transition: width 1200ms var(--ease-out) 200ms;
+    }
+    .timeline-track.visible::after { width: calc(100% - 48px); }
+
+    .timeline-item {
+      position: relative;
+      padding-top: 32px;
+      text-align: left;
+    }
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-tertiary);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .timeline-item[data-active="true"] .timeline-date {
+      color: var(--navy-900);
+      font-weight: 500;
+    }
+    .timeline-dot {
+      position: absolute;
+      top: 80px;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      background: var(--navy-900);
+      border-radius: 50%;
+      transition: all var(--dur-base) var(--ease-out);
+    }
+    .timeline-item[data-active="true"] .timeline-dot {
+      width: 18px;
+      height: 18px;
+      background: var(--yellow-400);
+      top: 77px;
+      box-shadow: 0 0 0 4px var(--surface-50), 0 0 0 5px var(--yellow-400);
+    }
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 1.5vw, 19px);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-top: 40px;
+    }
+    .timeline-body {
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      max-width: 22ch;
+    }
+    @media (max-width: 900px) {
+      .timeline-track {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-top: 0;
+      }
+      .timeline-track::before {
+        top: 8px;
+        bottom: 8px;
+        left: 12px;
+        width: 1px;
+        height: auto;
+        right: auto;
+      }
+      .timeline-track::after { display: none; }
+      .timeline-item { padding-top: 0; padding-left: 36px; }
+      .timeline-dot { top: 4px; left: 6px; }
+      .timeline-item[data-active="true"] .timeline-dot { top: 1px; left: 3px; }
+      .timeline-title { margin-top: 0; }
+      .timeline-body { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══ DEMO ═══ -->
+  <section class="slide-timeline">
+    <div class="timeline-inner">
+      <header class="timeline-header animate-item">
+        <span class="kicker">Roadmap Studio</span>
+        <h2>De la première visio à la livraison. Six semaines, jalon par jalon.</h2>
+        <p>Aucune zone d'ombre. Vous voyez ce qu'on construit chaque semaine, et vous validez à chaque jalon.</p>
+      </header>
+
+      <div class="timeline-track">
+        <div class="timeline-item animate-item">
+          <span class="timeline-date">Semaine 0</span>
+          <span class="timeline-dot"></span>
+          <h3 class="timeline-title">Diagnostic</h3>
+          <p class="timeline-body">30 min visio. Constat partagé. Périmètre cadré.</p>
+        </div>
+        <div class="timeline-item animate-item" data-active="true">
+          <span class="timeline-date">Semaine 1</span>
+          <span class="timeline-dot"></span>
+          <h3 class="timeline-title">Observer</h3>
+          <p class="timeline-body">On rentre dans votre quotidien. On nomme chaque outil utilisé.</p>
+        </div>
+        <div class="timeline-item animate-item">
+          <span class="timeline-date">Semaines 2-3</span>
+          <span class="timeline-dot"></span>
+          <h3 class="timeline-title">Structurer</h3>
+          <p class="timeline-body">Modèle de données posé. Maquette interactive validée.</p>
+        </div>
+        <div class="timeline-item animate-item">
+          <span class="timeline-date">Semaines 4-5</span>
+          <span class="timeline-dot"></span>
+          <h3 class="timeline-title">Outiller</h3>
+          <p class="timeline-body">Outil métier livré. Vos équipes formées. Mise en production.</p>
+        </div>
+        <div class="timeline-item animate-item">
+          <span class="timeline-date">Semaine 6+</span>
+          <span class="timeline-dot"></span>
+          <h3 class="timeline-title">Support</h3>
+          <p class="timeline-body">30 jours d'ajustements inclus. Bilan à 90 jours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SNIPPET — à copier-coller dans une slide
+       ═══════════════════════════════════════════════════════════
+  <section class="slide slide-timeline">
+    <div class="timeline-inner">
+      <header class="timeline-header animate-item">
+        <span class="kicker">[KICKER]</span>
+        <h2>[H2]</h2>
+        <p>[LEAD]</p>
+      </header>
+      <div class="timeline-track">
+        <div class="timeline-item animate-item" data-active="true">
+          <span class="timeline-date">[DATE]</span>
+          <span class="timeline-dot"></span>
+          <h3 class="timeline-title">[TITRE]</h3>
+          <p class="timeline-body">[BODY court]</p>
+        </div>
+        [N items]
+      </div>
+    </div>
+  </section>
+  ═══════════════════════════════════════════════════════════ -->
+
+  <script>
+    const track = document.querySelector('.timeline-track');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.animate-item').forEach(el => io.observe(el));
+
+    const trackIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.3 });
+    if (track) trackIo.observe(track);
+  </script>
+</body>
+</html>
